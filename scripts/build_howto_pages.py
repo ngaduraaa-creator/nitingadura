@@ -175,10 +175,8 @@ def render(g: dict) -> str:
         "tool": [{"@type": "HowToTool", "name": g["tool_needed"]}],
         "step": howto_steps,
         "author": {"@type": "Person", "@id": "https://nitingadura.com/#nitin-gadura",
-                   "name": "Nitin Gadura", "url": "https://nitingadura.com/about.html",
-                   "sameAs": ["https://www.wikidata.org/wiki/Q139583263"]},
-        "publisher": {"@type": "RealEstateAgent", "name": "Gadura Real Estate, LLC",
-                      "sameAs": ["https://www.wikidata.org/wiki/Q139583275"]},
+                   "name": "Nitin Gadura", "url": "https://nitingadura.com/about.html"},
+        "publisher": {"@type": "RealEstateAgent", "name": "Gadura Real Estate, LLC"},
         "datePublished": TODAY,
         "dateModified": TODAY,
     }, indent=2, ensure_ascii=False)

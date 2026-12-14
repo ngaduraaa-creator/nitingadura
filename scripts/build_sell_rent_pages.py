@@ -247,8 +247,8 @@ def seller_html(nb: dict) -> str:
   "description":"{meta_desc}",
   "datePublished":"{today}","dateModified":"{today}",
   "url":"{canonical}",
-  "author":{{"@type":"Person","@id":"https://nitingadura.com/#nitin-gadura","name":"Nitin Gadura","url":"https://nitingadura.com/","sameAs":["https://www.wikidata.org/wiki/Q139583263"]}},
-  "publisher":{{"@type":"RealEstateAgent","name":"Gadura Real Estate, LLC","url":"https://gadurarealestate.com","sameAs":["https://www.wikidata.org/wiki/Q139583275"]}},
+  "author":{{"@type":"Person","@id":"https://nitingadura.com/#nitin-gadura","name":"Nitin Gadura","url":"https://nitingadura.com/"}},
+  "publisher":{{"@type":"RealEstateAgent","name":"Gadura Real Estate, LLC","url":"https://gadurarealestate.com"}},
   "image":"https://nitingadura.com/nitin-gadura.jpg",
   "mainEntityOfPage":"{canonical}",
   "about":{{"@type":"Place","name":"{name}, {borough}"}}
@@ -495,8 +495,8 @@ def rental_html(nb: dict) -> str:
   "description":"{meta_desc}",
   "datePublished":"{today}","dateModified":"{today}",
   "url":"{canonical}",
-  "author":{{"@type":"Person","@id":"https://nitingadura.com/#nitin-gadura","name":"Nitin Gadura","url":"https://nitingadura.com/","sameAs":["https://www.wikidata.org/wiki/Q139583263"]}},
-  "publisher":{{"@type":"RealEstateAgent","name":"Gadura Real Estate, LLC","url":"https://gadurarealestate.com","sameAs":["https://www.wikidata.org/wiki/Q139583275"]}},
+  "author":{{"@type":"Person","@id":"https://nitingadura.com/#nitin-gadura","name":"Nitin Gadura","url":"https://nitingadura.com/"}},
+  "publisher":{{"@type":"RealEstateAgent","name":"Gadura Real Estate, LLC","url":"https://gadurarealestate.com"}},
   "image":"https://nitingadura.com/nitin-gadura.jpg",
   "mainEntityOfPage":"{canonical}",
   "about":{{"@type":"Place","name":"{name}, {borough}"}}
