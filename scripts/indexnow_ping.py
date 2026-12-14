@@ -14,6 +14,9 @@ Usage:
     python3 scripts/indexnow_ping.py                       # ping changed-since-yesterday
     python3 scripts/indexnow_ping.py --all                 # ping every URL in sitemap
     python3 scripts/indexnow_ping.py --since 2026-04-20    # ping URLs modified since a date
+    python3 scripts/indexnow_ping.py --urls "https://nitingadura.com/a.html https://nitingadura.com/b/"
+                                                           # ping exactly these URLs (same host only)
+    add --dry-run to any form to print the URLs without sending anything
 """
 from __future__ import annotations
 import argparse
@@ -72,9 +75,22 @@ def collect_urls(since: dt.date | None, all_flag: bool) -> list[str]:
     return [u for u, d in entries if d >= cutoff]
 
 
-def submit(key: str, urls: list[str]) -> None:
+def parse_url_list(raw: str) -> list[str]:
+    """Explicit URLs, separated by spaces, commas or newlines. Only this site's https URLs are kept."""
+    out: list[str] = []
+    for u in raw.replace(",", " ").split():
+        if u.startswith(f"https://{HOST}/") or u == f"https://{HOST}":
+            if u not in out:
+                out.append(u)
+        else:
+            print(f"[indexnow] skipped (not https://{HOST}): {u}")
+    return out
+
+
+def submit(key: str, urls: list[str]) -> bool:
     # IndexNow accepts up to 10,000 URLs per request.
     BATCH = 9000
+    ok = True
     for i in range(0, len(urls), BATCH):
         batch = urls[i : i + BATCH]
         payload = {
@@ -95,21 +111,30 @@ def submit(key: str, urls: list[str]) -> None:
                 print(f"[indexnow] batch {i // BATCH + 1}: {len(batch)} URLs → HTTP {resp.status}")
         except urllib.error.HTTPError as e:
             print(f"[indexnow] HTTP {e.code}: {e.read().decode('utf-8', 'ignore')[:200]}")
+            ok = False
         except Exception as e:
             print(f"[indexnow] error: {e}")
+            ok = False
+    return ok
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="submit every URL in sitemap")
     ap.add_argument("--since", help="YYYY-MM-DD; submit URLs with lastmod >= this date")
+    ap.add_argument("--urls", help="explicit URLs (space, comma or newline separated); overrides --all/--since")
+    ap.add_argument("--dry-run", action="store_true", help="print the URLs, send nothing")
     args = ap.parse_args()
     since = dt.date.fromisoformat(args.since) if args.since else None
     key = load_key()
-    urls = collect_urls(since, args.all)
+    urls = parse_url_list(args.urls) if args.urls else collect_urls(since, args.all)
     print(f"URLs to submit: {len(urls)}")
-    if urls:
-        submit(key, urls)
+    if args.dry_run:
+        for u in urls:
+            print(f"  {u}")
+        return 0
+    if urls and not submit(key, urls):
+        return 1
     return 0
 
 
