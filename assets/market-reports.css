@@ -320,8 +320,8 @@ img{display:block;max-width:100%}
 .neighbors{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:24px 0}
 .neighbor-tile{background:#fff;border:1px solid var(--border);border-radius:6px;padding:18px;transition:all .2s;display:block;position:relative;overflow:hidden}
 .neighbor-tile::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--green);transition:width .2s}
-.neighbor-tile:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow-md)}
-.neighbor-tile:hover::before{width:8px}
+a.neighbor-tile:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+a.neighbor-tile:hover::before{width:8px}
 .neighbor-tile .nbh{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:4px}
 .neighbor-tile .zip{font-size:0.62rem;color:var(--muted);letter-spacing:0.08em;margin-bottom:10px;font-weight:600}
 .neighbor-tile .price{font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:4px}
