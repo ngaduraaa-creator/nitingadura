@@ -1,0 +1,374 @@
+/* Header for the main pages: home, boroughs, neighborhoods, Long Island and guides.
+   Each of those pages carries its own styles. This file loads after them, so the header is
+   the same on every page and takes up its own space instead of covering the page.
+   It covers the three header types in use: .nav, .site-nav (with .nav-inner) and #main-nav. */
+
+html { scroll-padding-top: 84px; }
+
+/* Gold for small text. The brand gold is too pale on white, so text there uses a darker shade of it. */
+:root { --gold-text: #8a5f14; }
+.hero, .page-hero, .section-dark, .section-darker, .section-black, .contact-section, .cta-section, .nbhd-county-card,
+.footer, footer, section[style*="--black"], div[style*="var(--dark)"] { --gold-text: var(--gold, #c8953a); }
+/* Five Queens pages set the label gold in the page itself. */
+.eyebrow[style="color: var(--gold);"] { color: var(--gold-text) !important; }
+/* The home page's "View All Listings" button: one line on every screen. */
+@media (max-width: 480px) {
+  .btn-gold[style*="max-width:100%"] { padding-left: 12px; padding-right: 12px; letter-spacing: 0; font-size: clamp(11px, 3.3vw, 13px); white-space: nowrap; }
+}
+/* The gold card on the six Long Island pages has white words written into the page. Dark ones read better on gold. */
+div[style*="background: var(--gold); border-radius: 8px"] > p { color: var(--black) !important; }
+div[style*="background: var(--gold); border-radius: 8px"] > a { color: var(--gold-text) !important; }
+/* These links turned pale gold on white when pointed at. */
+a.related-link:hover { color: var(--gold-text); }
+/* A phone number in a sentence stays on one line. So does the one on a button, on the smallest phones too. */
+p a[href^="tel:"]:not([class]) { white-space: nowrap; }
+@media (max-width: 350px) {
+  .aside-btn-call[href^="tel:"], .btn-gold[href^="tel:"] { padding-left: 12px; padding-right: 12px; white-space: nowrap; }
+}
+/* Grey paragraphs written for light sections, used in dark ones */
+.section-dark .section-sub, .nbhd-item.nbhd-county-card p { color: rgba(255, 255, 255, .76); }
+
+.nav, .nav.scrolled,
+.site-nav, .site-nav.scrolled,
+nav#main-nav, nav#main-nav.scrolled {
+  position: sticky;
+  top: 0;
+  left: auto;
+  right: auto;
+  height: auto;
+  padding: 0;
+  background: #0a0908;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: none;
+}
+
+.nav, .nav.scrolled, .nav-inner,
+nav#main-nav, nav#main-nav.scrolled {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0 22px;
+  max-width: none;
+  min-height: 68px;
+  margin: 0;
+  padding: 10px 28px;
+  box-sizing: border-box;
+}
+
+/* What follows the header no longer needs to make room for it. */
+.nav + .breadcrumb, .site-nav + .breadcrumb, #main-nav + .breadcrumb { margin-top: 0 !important; }
+#main-nav + .breadcrumb {
+  position: static;
+  height: auto;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  transition: none;
+}
+.nav + .page-hero { padding-top: clamp(56px, 7vw, 84px); }
+.nav + .breadcrumb + .hero,
+.site-nav + .breadcrumb + .hero,
+#main-nav + .breadcrumb + .hero { padding-top: clamp(56px, 8vw, 112px); }
+
+/* Name and licence line */
+.nav-logo { flex-shrink: 0; min-width: 0; }
+.nav-logo-name, nav#main-nav .nav-logo a { color: #fff; white-space: nowrap; }
+.nav-logo-sub, .nav-logo-tag {
+  color: rgba(255, 255, 255, .7);
+  font-size: 10px;
+  letter-spacing: .04em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* Page links */
+.nav .nav-links, .site-nav .nav-links, #main-nav .nav-links {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.nav .nav-links a, .site-nav .nav-links a, #main-nav .nav-links a {
+  color: rgba(255, 255, 255, .84);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.nav .nav-links a:hover, .site-nav .nav-links a:hover, #main-nav .nav-links a:hover,
+.nav .nav-links a.active, .site-nav .nav-links a.active,
+.nav .nav-links a[aria-current] { color: #fff; }
+.nav .nav-links a.active, .site-nav .nav-links a.active,
+.nav .nav-links a[aria-current] { box-shadow: 0 2px 0 var(--gold, #c8953a); }
+
+/* Phone number, languages and the gold button */
+.nav-actions, .nav-right { display: flex; flex-shrink: 0; align-items: center; gap: 14px; }
+.nav .nav-phone, .site-nav .nav-phone, #main-nav .nav-phone {
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.nav .nav-phone:hover, .site-nav .nav-phone:hover, #main-nav .nav-phone:hover { color: var(--gold, #c8953a); }
+.nav .lang-sw { gap: 0; margin: 0; }
+.nav .lang-sep { display: none; }
+.nav .lang-btn {
+  min-width: 26px;
+  padding: 9px 6px;
+  color: rgba(255, 255, 255, .8);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.nav .lang-btn:hover { color: #fff; }
+.nav .lang-btn.active { color: var(--gold, #c8953a); }
+.nav .nav-cta, .nav .btn-nav-cta, .site-nav .btn-gold, #main-nav .btn-gold {
+  padding: 12px 16px;
+  background: var(--gold, #c8953a);
+  color: #0a0908;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.nav .nav-cta:hover, .nav .btn-nav-cta:hover, .site-nav .btn-gold:hover, #main-nav .btn-gold:hover { background: #dba84c; color: #0a0908; }
+
+/* Menu button */
+.nav-toggle {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 4px;
+  background: none;
+  color: #fff;
+  font: 600 14px/1 inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+.nav-toggle::before {
+  content: '';
+  width: 18px;
+  height: 12px;
+  background: repeating-linear-gradient(currentColor 0 2px, transparent 2px 5px);
+}
+.nav-toggle:hover, .menu-open .nav-toggle { border-color: var(--gold, #c8953a); color: var(--gold, #c8953a); }
+.nav-toggle:active { transform: scale(.97); }
+
+.nav a:focus-visible, .nav button:focus-visible,
+.site-nav a:focus-visible, .site-nav button:focus-visible,
+#main-nav a:focus-visible, #main-nav button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* One contact button. The round one offers call, text and WhatsApp and sat on top of the other. */
+body:has(.cw) .float-btn { display: none; }
+
+@media (max-width: 1359px) {
+  .nav, .nav.scrolled, .nav-inner, nav#main-nav, nav#main-nav.scrolled { gap: 0 14px; padding-left: 20px; padding-right: 20px; }
+  .nav .nav-links, .site-nav .nav-links, #main-nav .nav-links { gap: 14px; }
+  .nav .nav-links a, .site-nav .nav-links a, #main-nav .nav-links a { font-size: 11.5px; letter-spacing: .03em; }
+  .nav-actions, .nav-right { gap: 10px; }
+  .nav .lang-btn { min-width: 24px; padding: 9px 4px; }
+  .nav .nav-cta, .nav .btn-nav-cta, .site-nav .btn-gold, #main-nav .btn-gold { padding: 12px 13px; letter-spacing: .05em; }
+}
+
+/* Tablets and phones: page links open from the Menu button. */
+@media (max-width: 1260px) {
+  .nav-logo { margin-right: auto; }
+  .nav-toggle { display: inline-flex; order: 3; }
+  .nav .nav-links, .site-nav .nav-links, #main-nav .nav-links {
+    position: absolute;
+    top: 100%;
+    right: 20px;
+    left: auto;
+    display: block;
+    width: 320px;
+    margin: 0;
+    padding: 6px 18px 14px;
+    background: #14110f;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-top: 0;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, .45);
+    /* On a phone held sideways the list is taller than the screen, so it scrolls in its own box. */
+    max-height: calc(100vh - 69px);
+    max-height: calc(100dvh - 69px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    visibility: hidden;
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path .22s cubic-bezier(.16, 1, .3, 1), opacity .16s, visibility 0s .22s;
+  }
+  .nav.menu-open .nav-links, .site-nav.menu-open .nav-links, #main-nav.menu-open .nav-links {
+    visibility: visible;
+    opacity: 1;
+    clip-path: inset(0 -60px -60px -60px);
+    transition-delay: 0s;
+  }
+  .nav .nav-links a, .site-nav .nav-links a, #main-nav .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    color: #fff;
+    font-size: 16px;
+    letter-spacing: .01em;
+    text-transform: none;
+  }
+  .nav .nav-links > :last-child, .nav-links > li:last-child a { border-bottom: 0; }
+  .nav .nav-links a.active, .site-nav .nav-links a.active, .nav .nav-links a[aria-current] { box-shadow: none; color: var(--gold, #c8953a); }
+}
+
+/* Phones: the language row scrolls away; name, phone number and Menu stay in view. */
+@media (max-width: 860px) {
+  html { scroll-padding-top: 76px; }
+  .nav.has-langs, .nav.has-langs.scrolled { top: -40px; }
+  .nav, .nav.scrolled, .nav-inner, nav#main-nav, nav#main-nav.scrolled {
+    gap: 0 12px;
+    min-height: 0;
+    padding: 8px 16px;
+  }
+  /* Languages on a row of their own; name, phone number and Menu always share the next one. */
+  .nav.has-langs, .nav.has-langs.scrolled {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    padding-top: 0;
+  }
+  .nav-actions, .nav-right { display: contents; }
+  .nav .lang-sw {
+    order: -1;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    height: 40px;
+    margin: 0 -16px 8px;
+    padding: 0 8px;
+    background: #1c1917;
+    box-sizing: border-box;
+  }
+  .nav .lang-btn { flex: 1 1 0; height: 40px; padding: 0; font-size: 14px; }
+  .nav-logo-sub, .nav-logo-tag { max-width: 128px; white-space: normal; }
+  .nav .nav-phone, .site-nav .nav-phone, #main-nav .nav-phone {
+    order: 1;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 4px;
+    background: var(--gold, #c8953a);
+    color: #0a0908;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .nav .nav-phone:hover, .site-nav .nav-phone:hover, #main-nav .nav-phone:hover { background: #dba84c; color: #0a0908; }
+  .nav .nav-phone:active, .site-nav .nav-phone:active, #main-nav .nav-phone:active { transform: scale(.97); }
+  .nav .nav-cta, .nav .btn-nav-cta, .site-nav .btn-gold, #main-nav .btn-gold { display: none; }
+  .nav .nav-links, .site-nav .nav-links, #main-nav .nav-links { right: 0; left: 0; width: auto; border-right: 0; border-left: 0; }
+  .nav.has-langs .nav-links { max-height: calc(100vh - 101px); max-height: calc(100dvh - 101px); }
+}
+
+@media (max-width: 440px) {
+  .nav-toggle { width: 44px; justify-content: center; gap: 0; padding: 0; }
+  .nav-toggle-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* Small phones: room to spare between the name and the number, whichever font loads. */
+@media (max-width: 400px) {
+  .nav, .nav.scrolled, .nav-inner, nav#main-nav, nav#main-nav.scrolled { gap: 0 10px; padding-left: 14px; padding-right: 14px; }
+  .nav .lang-sw { margin-left: -14px; margin-right: -14px; }
+  .nav .nav-logo-name, .site-nav .nav-logo-name { font-size: 14px; letter-spacing: .03em; }
+  nav#main-nav .nav-logo a { font-size: 1.15rem; }
+  .nav .nav-phone, .site-nav .nav-phone, #main-nav .nav-phone { padding: 0 10px; }
+}
+
+@media (max-width: 350px) {
+  .nav, .nav.scrolled, .nav-inner, nav#main-nav, nav#main-nav.scrolled { gap: 0 8px; padding-left: 12px; padding-right: 12px; }
+  .nav .lang-sw { margin-left: -12px; margin-right: -12px; }
+  .nav .nav-logo-name, .site-nav .nav-logo-name { font-size: 12.5px; letter-spacing: .02em; }
+  .nav-logo-sub, .nav-logo-tag { max-width: 104px; letter-spacing: .02em; }
+  nav#main-nav .nav-logo a { font-size: 1.05rem; }
+  .nav .nav-phone, .site-nav .nav-phone, #main-nav .nav-phone { padding: 0 7px; font-size: 14px; }
+}
+
+/* The smallest phones: a wide table scrolls inside its own box, and long web addresses wrap. */
+@media (max-width: 380px) {
+  .dp-table, .price-table, .credit-table, .costs-table { display: block; overflow-x: auto; }
+  .loan-card { overflow-wrap: anywhere; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav .nav-links, .site-nav .nav-links, #main-nav .nav-links { transition: none; }
+  .nav-toggle:active, .nav-phone:active { transform: none; }
+}
+
+/* Without JavaScript the Menu button cannot open, so the page links stay in view under the name. */
+@media (scripting: none) and (max-width: 1260px) {
+  .nav, .nav.scrolled, .site-nav, .site-nav.scrolled, nav#main-nav, nav#main-nav.scrolled { position: static; }
+  .nav, .nav.scrolled, .nav-inner, nav#main-nav, nav#main-nav.scrolled { flex-wrap: wrap; }
+  .nav-toggle { display: none; }
+  .nav .nav-links, .site-nav .nav-links, #main-nav .nav-links {
+    position: static;
+    order: 4;
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    gap: 0 20px;
+    width: auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    visibility: visible;
+    opacity: 1;
+    clip-path: none;
+    max-height: none;
+    overflow: visible;
+  }
+  .nav .nav-links a, .site-nav .nav-links a, #main-nav .nav-links a { min-height: 44px; border: 0; }
+}
+
+/* The agent card's photo and padding left too little room for the text on a phone. */
+@media (max-width: 560px) {
+  .agent-card { gap: 18px; padding: 26px 20px; }
+  .agent-card .agent-img { width: 64px; height: 64px; }
+}
+
+/* Tables on the guide pages fit a phone. */
+.intro-grid > * { min-width: 0; }
+@media (max-width: 700px) {
+  .dp-table th, .dp-table td, .price-table th, .price-table td,
+  .credit-table th, .credit-table td, .costs-table th, .costs-table td {
+    padding: 10px 6px;
+    font-size: .8rem;
+    overflow-wrap: break-word;
+  }
+  .dp-table th, .price-table th, .credit-table th, .costs-table th { font-size: .75rem; letter-spacing: 0; text-transform: none; }
+  .table-wrap .data-table { min-width: 0; }
+  .table-wrap .data-table thead th { padding: 10px 6px; font-size: .75rem; letter-spacing: 0; text-transform: none; white-space: normal; }
+  .table-wrap .data-table tbody td { padding: 11px 6px; font-size: .8rem; }
+  /* A table that is still too wide scrolls in its box. The glow at the edge shows there is more. */
+  .table-wrap {
+    --cover: 10, 9, 8;
+    background:
+      linear-gradient(90deg, rgb(var(--cover)) 50%, rgba(var(--cover), 0)) 0 0 / 36px 100% no-repeat local,
+      linear-gradient(270deg, rgb(var(--cover)) 50%, rgba(var(--cover), 0)) 100% 0 / 36px 100% no-repeat local,
+      linear-gradient(90deg, rgba(200, 149, 58, .4), rgba(200, 149, 58, 0)) 0 0 / 16px 100% no-repeat scroll,
+      linear-gradient(270deg, rgba(200, 149, 58, .4), rgba(200, 149, 58, 0)) 100% 0 / 16px 100% no-repeat scroll;
+  }
+  .section--gray .table-wrap { --cover: 26, 25, 22; }
+}
