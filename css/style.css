@@ -25,7 +25,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid #d4a853;
+  outline: 3px solid #b07e2d;
   outline-offset: 2px;
 }
 
@@ -63,7 +63,7 @@ textarea:focus-visible {
 .btn-outline:hover { background: #fff; color: var(--navy); }
 .section { padding: clamp(2.5rem, 2rem + 3vw, 4.5rem) 0; }
 .section-alt { background: #f5f7fc; }
-.section-label { color: var(--green-dark); font-size: 0.85rem; font-weight: 700; }
+.section-label { color: var(--green-dark); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; }
 .section-title { margin: 0 0 1.5rem; color: var(--navy); font-family: "Playfair Display", Georgia, serif; font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.2rem); line-height: 1.35; }
 .stats-bar { background: var(--navy); color: #fff; padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.15); }
 .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 20px; text-align: center; }
@@ -99,3 +99,7 @@ footer li a:hover { color: #fff; text-decoration: underline; }
 .ty a { color: #006b34; }
 .ty-foot { background: var(--navy); color: rgba(255, 255, 255, 0.85); padding: 28px 0; font-size: 0.85rem; }
 .ty-foot a { color: #fff; }
+
+/* Urdu script needs taller lines than Latin text */
+:lang(ur) .section-label,
+:lang(ur) .section-title { line-height: 2; }
