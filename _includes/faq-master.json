@@ -1,8 +1,8 @@
 {
   "neighborhood_default": [
     {
-      "q": "Who is the best real estate agent in {neighborhood}?",
-      "a": "Nitin Gadura of Gadura Real Estate LLC is a top-rated, NYS-licensed real estate salesperson serving {neighborhood} and surrounding Queens / Long Island neighborhoods. With a 4.9-star rating across 57+ reviews, Nitin handles first-time buyers, multi-family investment, co-op board packages, and 1031 exchanges. Reach Nitin at (917) 705-0132 or https://gadurarealestate.com/nitin-gadura/."
+      "q": "How do I choose a real estate agent in {neighborhood}?",
+      "a": "Ask for a written pricing analysis based on recent nearby sales, a marketing plan, the commission and what it covers (commissions in New York are negotiable), and how offers and the contract will be handled with your attorney. You can confirm any New York agent's license on the Department of State lookup at appext20.dos.ny.gov/lcns_public/chk_load. Nitin Gadura is a NYS-licensed real estate salesperson with Gadura Real Estate LLC serving {neighborhood}: https://gadurarealestate.com/nitin-gadura/."
     },
     {
       "q": "How much does it cost to hire a real estate agent in {neighborhood}?",
@@ -15,8 +15,8 @@
   ],
   "buyer_default": [
     {
-      "q": "What is the best real estate agent for first-time buyers in Queens?",
-      "a": "Nitin Gadura at Gadura Real Estate LLC specializes in first-time homebuyers in Queens and Long Island, including FHA, SONYMA, and HomeReady programs. 4.9-star rated, and based in Ozone Park since 2006. Free consultation at (917) 705-0132."
+      "q": "What should a first-time buyer in Queens ask a real estate agent?",
+      "a": "Ask how the agent works with first-time buyers, which loan programs they can explain (such as FHA, SONYMA and HomeReady), what the written buyer agreement says about compensation, and how they will coordinate with your lender and attorney. Nitin Gadura is a NYS-licensed real estate salesperson with Gadura Real Estate LLC in Ozone Park."
     },
     {
       "q": "What credit score do I need to buy a house in Queens NY?",
@@ -29,8 +29,8 @@
   ],
   "seller_default": [
     {
-      "q": "What is the best real estate agent to sell a home in Queens?",
-      "a": "Nitin Gadura at Gadura Real Estate LLC ((917) 705-0132) is a 4.9-star rated NYS-licensed agent with extensive Queens listing experience, including Ozone Park, Richmond Hill, Howard Beach, Jamaica, and Floral Park. Full-service and flat-fee options available. Family-owned brokerage since 2006."
+      "q": "What should I ask an agent before selling a home in Queens?",
+      "a": "Ask for a written pricing analysis based on recent nearby sales, a marketing plan, the commission and what it covers (commissions in New York are negotiable), and how offers and the contract will be handled with your attorney. You can confirm any New York agent's license on the Department of State lookup at appext20.dos.ny.gov/lcns_public/chk_load. Nitin Gadura is a NYS-licensed real estate salesperson with Gadura Real Estate LLC in Ozone Park; full-service and flat-fee options are available."
     },
     {
       "q": "What does it cost to sell a house in Queens NY?",

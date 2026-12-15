@@ -76,12 +76,12 @@ def build_news_sitemap() -> str:
 def build_rss() -> str:
     """RSS feed of seller + rental hubs + key landing pages."""
     items = [
-        ("/sell/", "Sell Your Home — NYC + Long Island Guide", "Comprehensive seller guides for 88 NYC and Long Island neighborhoods. Real medians, full-service vs flat-fee options, multilingual representation."),
+        ("/sell/", "Sell Your Home — NYC + Long Island Guide", "Comprehensive seller guides for 88 NYC and Long Island neighborhoods. Real medians, full-service vs flat-fee options."),
         ("/rent/", "Rent Out Your Apartment — NY Landlord Guide", "Landlord guides covering NY-compliant tenant screening, rent pricing, lease execution across 88 neighborhoods."),
         ("/calculators/", "NY Real Estate Calculators", "Free NY-specific real estate calculators: mortgage, mansion tax, NYC closing costs, rent-vs-buy, FHA self-sufficiency, 1031 exchange timeline."),
         ("/streets/", "NYC + LI Commercial Corridors", "Real estate guides for Liberty Avenue, Hillside Avenue, Queens Boulevard, Northern Boulevard, Hempstead Turnpike."),
         ("/glossary.html", "NY Landlord & Tenant Glossary", "50+ NY rental terms explained: rent stabilization, source-of-income protection, security deposit cap, broker fee rules."),
-        ("/about.html", "About Nitin Gadura", "Licensed NYS Real Estate Salesperson #10401383405, $100M+ closed."),
+        ("/about.html", "About Nitin Gadura", "Licensed NYS Real Estate Salesperson #10401383405."),
     ]
     last_build = dt.datetime.utcnow().strftime("%a, %d %b %Y %H:%M:%S +0000")
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
