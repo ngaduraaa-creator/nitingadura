@@ -372,3 +372,9 @@ body:has(.cw) .float-btn { display: none; }
   }
   .section--gray .table-wrap { --cover: 26, 25, 22; }
 }
+
+/* Facts boxes: keep space between a label and its answer, and line the answers up on the right. */
+[style*="justify-content: space-between; padding-bottom: 0.75rem"],
+[style="display: flex; justify-content: space-between;"] { gap: 16px; }
+[style*="justify-content: space-between; padding-bottom: 0.75rem"] > :last-child,
+[style="display: flex; justify-content: space-between;"] > :last-child { text-align: right; }
