@@ -108,6 +108,11 @@ def price_tier(median: int) -> str:
 # SELLER PAGE GENERATOR
 # ============================================================================
 
+NYC_TRANSFER_TAX = {
+    False: '<li>New York City transfer tax: 1% of the price at $500,000 or less, or 1.425% above that, for one- to three-family homes, condos and co-ops</li>',
+    True: '<li>New York City transfer tax: none here. The city charges it only on homes inside New York City.</li>',
+}
+
 SELLER_TIPS = {
     "low": [
         "First 14 days on market drive 80% of qualified offers — list within 1% of recent sold comps to trigger multiple-offer dynamics.",
@@ -319,7 +324,7 @@ def seller_html(nb: dict) -> str:
   <ul>
     <li>Real estate commission (negotiable; full-service typically 4–6% total)</li>
     <li>NY State transfer tax: 0.4% of sale price</li>
-    <li>NYC RPTT (if applicable): 1% under $500K / 1.425% above</li>
+    {NYC_TRANSFER_TAX[nb['is_li']]}
     <li>Seller attorney: $1,500–$3,500</li>
     <li>Title cure costs (varies)</li>
     <li>Co-op flip tax (if applicable; 1–3% of sale)</li>
