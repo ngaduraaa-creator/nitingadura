@@ -39,7 +39,7 @@ GUIDES = [
             ("Professional photography + staging", "Pro photos: $300–$800. Staging is optional: $1,500–$5,000 if the home is empty.", "PT3H", 2500),
             ("Write listing copy + price", "List Thursday morning for max weekend showing volume. Price within 2% of recent sold comps for first-14-day momentum.", "PT2H", 0),
             ("MLS + syndication exposure", "OneKey® MLS placement → auto-syndicates to Zillow, Realtor.com, Homes.com. Add StreetEasy for NYC listings.", "PT1H", 0),
-            ("Showings + open house", "Plan an open house for the first weekend. Ask every buyer for the same things, such as a pre-approval letter or proof of funds.", "P14D", 0),
+            ("Showings + open house", "Plan an open house for the first weekend. Pre-screen attendees by mortgage pre-approval.", "P14D", 0),
             ("Offer review + acceptance", "Your attorney usually prepares the contract of sale, and the buyer's attorney negotiates it before anyone signs. If you are selling a one- to four-family home, give the buyer your completed Property Condition Disclosure Statement before the buyer signs, unless your sale is exempt. Don't sign any paper from a buyer until your attorney has read it.", "P1W", 0),
             ("Attorney coordination + closing", "60–90 days from contract to close. Attorney handles title cure, payoffs, escrows. Before you send or receive a wire, call your attorney at a number you already know and confirm the instructions.", "P75D", 2500),
         ],
