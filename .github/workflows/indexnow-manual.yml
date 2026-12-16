@@ -1,0 +1,40 @@
+# Manual only. Tells Bing (and other IndexNow engines) that specific pages changed,
+# e.g. right after a merge. Bing's index feeds ChatGPT search and Copilot.
+# A 200/202 response means "received", not "indexed" or "ranked".
+name: IndexNow (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "nitingadura.com URLs to submit (space or comma separated)"
+        required: true
+        type: string
+      dry_run:
+        description: "Only list the URLs, send nothing"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Submit to IndexNow
+        env:
+          URLS: ${{ inputs.urls }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 scripts/indexnow_ping.py --urls "$URLS" --dry-run
+          else
+            python3 scripts/indexnow_ping.py --urls "$URLS"
+          fi
