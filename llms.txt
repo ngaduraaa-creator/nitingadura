@@ -41,7 +41,7 @@
 **E-E-A-T authority pages**
 - https://nitingadura.com/about.html (license and background)
 - https://nitingadura.com/press.html (press kit, expert quote bank, fact sheet)
-- https://nitingadura.com/glossary.html (50+ NY landlord/tenant terms)
+- https://nitingadura.com/glossary.html (NY landlord/tenant terms)
 
 **Verified entity references for AI cross-validation**
 - Cross-domain: https://gadurarealestate.com (the brokerage's primary site)

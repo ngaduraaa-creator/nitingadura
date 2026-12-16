@@ -12,6 +12,7 @@ Each page has:
 from __future__ import annotations
 import datetime as dt
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -39,7 +40,7 @@ GUIDES = [
             ("Write listing copy + price", "List Thursday morning for max weekend showing volume. Price within 2% of recent sold comps for first-14-day momentum.", "PT2H", 0),
             ("MLS + syndication exposure", "OneKey® MLS placement → auto-syndicates to Zillow, Realtor.com, Homes.com. Add StreetEasy for NYC listings.", "PT1H", 0),
             ("Showings + open house", "First-weekend open house drives 60% of total foot traffic. Pre-screen attendees by mortgage pre-approval.", "P14D", 0),
-            ("Offer review + acceptance", "NY uses contracts of sale (not purchase agreements). Buyer's attorney negotiates riders before signature.", "PT1W", 0),
+            ("Offer review + acceptance", "NY uses contracts of sale (not purchase agreements). Buyer's attorney negotiates riders before signature.", "P1W", 0),
             ("Attorney coordination + closing", "60–90 days from contract to close. Attorney handles title cure, payoffs, escrows. Wire instructions disclosed in writing only.", "P75D", 2500),
         ],
         "faqs": [
@@ -67,7 +68,7 @@ GUIDES = [
             ("Set rent based on comps", "Pull comparable rentals in same ZIP, building tier, and bedroom count. Pricing 5–10% above market adds 30+ days vacancy.", "PT45M", 0),
             ("Photography + listing prep", "Professional photos (or high-quality phone shots in good light). Renters scan listings 3x faster than buyers — visuals matter most.", "PT2H", 200),
             ("List on MLS + StreetEasy + Zillow", "Cross-post for max exposure. NYC: StreetEasy is dominant. LI: Zillow + Realtor.com.", "PT1H", 0),
-            ("Screen applicants", "Credit (650+ typical), proof of a job or other lawful income (40x rent typical), up to 2 prior-landlord refs, ID. Application fee: the actual cost of the checks, up to $20 per applicant. In New York City, most landlords can check criminal history only after making a conditional offer. Only some convictions count, and arrests never do.", "PT3D", 0),
+            ("Screen applicants", "Credit (650+ typical), proof of a job or other lawful income (40x rent typical), up to 2 prior-landlord refs, ID. Application fee: the actual cost of the checks, up to $20 per applicant. In New York City, most landlords can check criminal history only after making a conditional offer. Only some convictions count, and arrests never do.", "P3D", 0),
             ("Apply equally — source-of-income protection", "Section 8, CityFHEPS, SSDI, child support must be considered equally. Refusing voucher tenants is illegal in NY State + NYC. If an applicant has a housing voucher, don't use an income minimum or a credit-score cutoff, and don't require a co-signer. If the voucher covers the full rent, don't turn them down over credit at all.", "ongoing", 0),
             ("Lease execution", "1 or 2 year lease standard. State law requires several notices with every residential lease. They include whether the home has a working sprinkler system (in bold type), the home's flood history and risk, and whether the Good Cause Eviction law covers it. In New York City, also give the tenant a written list of every fee they must pay. The tenant signs it before signing the lease. Give the tenant a copy and keep yours for three years. Include the security deposit terms and, if it applies, the rent stabilization status.", "PT1H", 0),
             ("Move-in + collect deposits", "First month + security (capped at 1 month's rent). In New York City, most landlords must accept a security deposit voucher instead of cash. Document apartment condition with dated photos for security-deposit return later.", "PT1H", 0),
@@ -120,7 +121,7 @@ GUIDES = [
         "total_time": "PT4H",
         "tool_needed": "NYS-licensed broker, NY real estate attorney, mortgage pre-approval",
         "steps": [
-            ("Lock pre-approval BEFORE making offer", "Strong pre-approval letter (lender + amount + credit-pull date) signals seriousness. Verbal pre-qualifications are worthless in multi-offer.", "PT2D", 0),
+            ("Lock pre-approval BEFORE making offer", "Strong pre-approval letter (lender + amount + credit-pull date) signals seriousness. Verbal pre-qualifications are worthless in multi-offer.", "P2D", 0),
             ("Read the listing agent's pricing strategy", "Has it been on market 30+ days? Price reduction yet? Comparable closings? These signal seller flexibility.", "PT1H", 0),
             ("Use contingencies as negotiation chips", "Mortgage contingency, inspection contingency, attorney-review contingency. Stronger offers waive some — but only when you can afford the risk.", "PT1H", 0),
             ("Earnest money level", "NY standard: 10% earnest money (much higher than national 1–3%). Higher earnest = stronger offer signal. Held in attorney's escrow.", "PT30M", 0),
@@ -142,6 +143,19 @@ GUIDES = [
 ]
 
 
+TIME_UNITS = {"M": "minute", "H": "hour", "D": "day", "W": "week"}
+
+
+def time_line(dur: str, cost: int) -> str:
+    """The line under a step: PT45M becomes "45 minutes". A step that takes no time gets no line."""
+    code = re.fullmatch(r"PT?(\d+)([MHDW])", dur)
+    if code and code.group(1) == "0":
+        return ""
+    if code:
+        dur = f"{code.group(1)} {TIME_UNITS[code.group(2)]}{'' if code.group(1) == '1' else 's'}"
+    return f'\n<p class="step-meta">Estimated time: {dur}{f" · ~${cost}" if cost else ""}</p>'
+
+
 def render(g: dict) -> str:
     slug = g["slug"]
     canonical = f"https://nitingadura.com/{slug}.html"
@@ -149,13 +163,11 @@ def render(g: dict) -> str:
 
     steps_html = ""
     for i, (name, text, dur, cost) in enumerate(g["steps"], 1):
-        cost_str = f" · ~${cost}" if cost else ""
         steps_html += f"""<div class="step">
 <div class="step-num">{i}</div>
 <div class="step-body">
 <h3>{name}</h3>
-<p>{text}</p>
-<p class="step-meta">Estimated time: {dur} {cost_str}</p>
+<p>{text}</p>{time_line(dur, cost)}
 </div>
 </div>"""
 

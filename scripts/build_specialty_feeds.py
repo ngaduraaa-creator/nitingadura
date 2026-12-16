@@ -80,7 +80,7 @@ def build_rss() -> str:
         ("/rent/", "Rent Out Your Apartment — NY Landlord Guide", "Landlord guides covering tenant screening, rent pricing, lease execution across 88 neighborhoods."),
         ("/calculators/", "NY Real Estate Calculators", "Free NY-specific real estate calculators: mortgage, mansion tax, NYC closing costs, rent-vs-buy, FHA self-sufficiency, 1031 exchange timeline."),
         ("/streets/", "NYC + LI Commercial Corridors", "Real estate guides for Liberty Avenue, Hillside Avenue, Queens Boulevard, Northern Boulevard, Hempstead Turnpike."),
-        ("/glossary.html", "NY Landlord & Tenant Glossary", "50+ NY rental terms explained: rent stabilization, source-of-income protection, security deposit cap, broker fee rules."),
+        ("/glossary.html", "NY Landlord & Tenant Glossary", "NY rental terms explained: rent stabilization, source-of-income protection, security deposit cap, broker fee rules."),
         ("/about.html", "About Nitin Gadura", "Licensed NYS Real Estate Salesperson #10401383405."),
     ]
     last_build = dt.datetime.utcnow().strftime("%a, %d %b %Y %H:%M:%S +0000")
@@ -135,7 +135,7 @@ def build_json_feed() -> str:
             {"id": f"{DOMAIN}/rent/", "url": f"{DOMAIN}/rent/", "title": "Rent Out Your Apartment — NY Landlord Guide", "summary": "New York landlord representation.", "date_published": f"{TODAY}T09:00:00Z", "tags": ["landlord", "rental"]},
             {"id": f"{DOMAIN}/calculators/", "url": f"{DOMAIN}/calculators/", "title": "NY Real Estate Calculators", "summary": "Mortgage, mansion tax, closing costs, more.", "date_published": f"{TODAY}T09:00:00Z", "tags": ["calculator"]},
             {"id": f"{DOMAIN}/streets/", "url": f"{DOMAIN}/streets/", "title": "NYC + LI Commercial Corridors", "summary": "5 high-traffic streets explained.", "date_published": f"{TODAY}T09:00:00Z", "tags": ["streets"]},
-            {"id": f"{DOMAIN}/glossary.html", "url": f"{DOMAIN}/glossary.html", "title": "NY Landlord & Tenant Glossary", "summary": "50+ rental terms.", "date_published": f"{TODAY}T09:00:00Z", "tags": ["glossary"]},
+            {"id": f"{DOMAIN}/glossary.html", "url": f"{DOMAIN}/glossary.html", "title": "NY Landlord & Tenant Glossary", "summary": "Rental terms in plain English.", "date_published": f"{TODAY}T09:00:00Z", "tags": ["glossary"]},
         ],
     }
     return json.dumps(feed, indent=2, ensure_ascii=False) + "\n"
