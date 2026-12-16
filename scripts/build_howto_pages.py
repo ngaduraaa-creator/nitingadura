@@ -24,29 +24,30 @@ GUIDES = [
         "h1": "How to Sell a House in NYC — 9-Step 2026 Guide",
         "title": "How to Sell a House in NYC in 2026 — Step-by-Step Process | Nitin Gadura",
         "intent": "Sellers researching the NYC home-sale process",
-        "intro": "Selling a house in NYC follows a different path than most US markets. Attorneys usually handle the contract and the closing, the process runs 60–90 days, and seller-side closing costs run 8–10% of sale price. Here's the exact 9-step process.",
+        "intro": "Selling a house in NYC takes nine steps. Attorneys usually handle the contract and the closing, which is often 60–90 days after the contract is signed. Plan for seller costs of about 7% to 8.5% of the sale price on a house when the commission is 5% to 6%.",
+        "meta": "How to sell a house in NYC in nine steps. Attorneys usually handle the contract and the closing. Closing is often 60–90 days after the contract is signed.",
         "total_time": "P90D",
         "tool_needed": "NYS-licensed real estate broker, NY attorney, professional photographer",
         "steps": [
             ("Get a CMA (Comparative Market Analysis)", "Pull recent sold comps within 0.25 mi over the last 90 days, adjusted for sqft, lot size, and condition. Free CMA on request.", "PT45M", 0),
-            ("Pick listing strategy", "Full-service (4–6% commission) vs flat-fee MLS-only ($500–$3,500 one-time). Math: full-service usually nets 5–10% higher final sale price.", "PT30M", 0),
-            ("Pre-listing inspection", "Optional but recommended on $700K+ homes. Costs $500–$1,000. Saves $5K–$15K in negotiated reductions later.", "PT2H", 750),
-            ("Professional photography + staging", "Pro photos: $300–$800. Staging: $1,500–$5,000 if vacant. Mandatory above $800K.", "PT3H", 2500),
+            ("Pick listing strategy", "Full-service (4–6% commission, negotiable) or flat-fee MLS-only ($500–$3,500 one-time, and you do the rest). Which one leaves you more depends on the price you get.", "PT30M", 0),
+            ("Pre-listing inspection", "Optional but recommended on $700K+ homes. Costs $500–$1,000. It can help you find problems before a buyer does.", "PT2H", 750),
+            ("Professional photography + staging", "Pro photos: $300–$800. Staging is optional: $1,500–$5,000 if the home is empty.", "PT3H", 2500),
             ("Write listing copy + price", "List Thursday morning for max weekend showing volume. Price within 2% of recent sold comps for first-14-day momentum.", "PT2H", 0),
             ("MLS + syndication exposure", "OneKey® MLS placement → auto-syndicates to Zillow, Realtor.com, Homes.com. Add StreetEasy for NYC listings.", "PT1H", 0),
-            ("Showings + open house", "First-weekend open house drives 60% of total foot traffic. Pre-screen attendees by mortgage pre-approval.", "P14D", 0),
-            ("Offer review + acceptance", "Your attorney usually prepares the contract of sale, and the buyer's attorney negotiates it before anyone signs. If you are selling a one- to four-family home, give the buyer your completed Property Condition Disclosure Statement before the buyer signs, unless your sale is exempt. Don't sign any paper from a buyer until your attorney has read it.", "PT1W", 0),
+            ("Showings + open house", "Plan an open house for the first weekend. Ask every buyer for the same things, such as a pre-approval letter or proof of funds.", "P14D", 0),
+            ("Offer review + acceptance", "Your attorney usually prepares the contract of sale, and the buyer's attorney negotiates it before anyone signs. If you are selling a one- to four-family home, give the buyer your completed Property Condition Disclosure Statement before the buyer signs, unless your sale is exempt. Don't sign any paper from a buyer until your attorney has read it.", "P1W", 0),
             ("Attorney coordination + closing", "60–90 days from contract to close. Attorney handles title cure, payoffs, escrows. Before you send or receive a wire, call your attorney at a number you already know and confirm the instructions.", "P75D", 2500),
         ],
         "faqs": [
             ("How long does it take to sell a house in NYC?",
              "It depends on the price, the home's condition and the time of year. Once the contract is signed, allow about 60–90 days to close."),
             ("What are typical NYC seller closing costs?",
-             "8–10% of sale price including: real estate commission (negotiable), NY State transfer tax (0.4%), NYC RPTT (1–1.425%), seller attorney ($1,500–$3,500), title cure costs, and any co-op flip tax."),
+             "Plan for about 7% to 8.5% of the sale price on a house when the commission is 5% to 6%. That covers the commission (negotiable), New York State transfer tax (0.4%), New York City transfer tax (1% or 1.425%), your attorney ($1,500–$3,500) and small fees. Title problems or a co-op flip tax add to it."),
             ("Do I need an attorney to sell a home in NY?",
              "New York law doesn't require it, but it is standard practice, and you should have your own. In NYC the seller's attorney usually prepares the contract, negotiates it with the buyer's attorney, manages the closing, and handles the deed transfer."),
             ("Can I sell my NYC home FSBO without a broker?",
-             "Legal but typically nets 12–18% LESS than agent-listed sales after pricing errors, missing buyer-broker exposure, and weaker negotiation. Flat-fee MLS ($500–$3,500) is a middle option."),
+             "Yes. Selling on your own is legal. You handle the pricing, marketing, showings and negotiating yourself, and your home isn't on the MLS unless a broker lists it. Flat-fee MLS ($500–$3,500) is a middle option."),
         ],
     },
     {
@@ -119,7 +120,7 @@ GUIDES = [
             ("Use contingencies as negotiation chips", "Giving up a right to cancel can make your offer stronger, but you take on the risk. In Queens and on Long Island you can usually have the home inspected before you sign, so do that first. Have your attorney review the contract before you sign it. Once both sides have signed, it is usually binding.", "PT1H", 0),
             ("Earnest money level", "NY standard: 10% earnest money (much higher than national 1–3%). Higher earnest = stronger offer signal. Held in attorney's escrow.", "PT30M", 0),
             ("Closing timeline flexibility", "Sellers value certainty. Offering 45-day quick-close (when feasible) often beats higher price with 90-day timeline.", "PT30M", 0),
-            ("Inspection findings — repair credits, not redo demands", "Most NY homes are 50–100+ years old. Asking for cosmetic redos kills deals. Asking for repair credits in cash at closing keeps deals alive.", "PT2H", 0),
+            ("Inspection findings — repair credits, not redo demands", "Most NY homes are 50–100+ years old. Asking for cosmetic redos kills deals. Asking for a credit at closing can keep a deal alive. Ask your lender how large a credit it allows.", "PT2H", 0),
             ("Final negotiation: walk-away price set in writing", "Decide your absolute max BEFORE the back-and-forth. Walk away if exceeded. Don't let emotional momentum push you 5–10% over.", "PT30M", 0),
         ],
         "faqs": [
@@ -130,7 +131,7 @@ GUIDES = [
             ("Can I waive the inspection contingency in NYC?",
              "You can, but it is risky, especially with an older home. Have the home inspected before you sign the contract. If you sign without this protection, you usually can't cancel over what an inspection finds."),
             ("What happens if my mortgage falls through after contract?",
-             "If you have a mortgage contingency clause AND meet its conditions (denial letter from lender within timeframe), you get earnest money back. Without contingency: forfeit earnest money."),
+             "It depends on your contract. With a mortgage contingency, you can usually cancel and get your deposit back if you meet its conditions and deadlines. Without one, you can lose your deposit. Ask your attorney before you sign."),
         ],
     },
 ]
@@ -139,7 +140,7 @@ GUIDES = [
 def render(g: dict) -> str:
     slug = g["slug"]
     canonical = f"https://nitingadura.com/{slug}.html"
-    meta_desc = g["intro"][:155]
+    meta_desc = g.get("meta") or g["intro"][:155]
 
     steps_html = ""
     for i, (name, text, dur, cost) in enumerate(g["steps"], 1):

@@ -121,7 +121,7 @@ SELLER_TIPS = {
     ],
     "mid": [
         "Pre-listing inspection costs $500–$1,000 and saves $5K–$15K in negotiated reductions later.",
-        "Professional photography is non-negotiable. Phone photos cost ~3% of sale price in lost interest.",
+        "Use professional photos. They are the first thing buyers see.",
         "List Thursday morning for max weekend showing volume. First open house weekend = 60% of total foot traffic.",
     ],
     "high": [
@@ -168,18 +168,18 @@ def seller_html(nb: dict) -> str:
         (
             f"How long does it take to sell a home in {name}?",
             f"Well-priced {name} homes typically go under contract in 30–45 days from listing date. "
-            f"Total time from listing to closing usually runs 60–90 days due to NY's attorney-driven process and mortgage underwriting timelines."
+            f"Once the contract is signed, allow about 60–90 days to close."
         ),
         (
             f"What are typical seller closing costs in {name}?",
-            "NY seller closing costs run 8–10% of sale price including: real estate commission (negotiable), "
-            "NY State transfer tax (0.4%), NYC RPTT if in NYC (1–1.425%), seller attorney ($1,500–$3,500), "
-            "title cure costs, and any co-op flip tax. Use the closing-costs calculator at /calculators/closing-costs.html for an estimate."
+            "Sellers usually pay the real estate commission (negotiable), New York State transfer tax (0.4%), "
+            "New York City transfer tax if the home is in the city (1% or 1.425%), an attorney ($1,500–$3,500), "
+            "the cost of fixing any title problem, and any co-op flip tax. Use the closing-costs calculator at /calculators/closing-costs.html for an estimate."
         ),
         (
             f"Can I sell my {name} home without a real estate agent?",
-            f"FSBO is legal in NY but typically nets 12–18% LESS than agent-listed sales after factoring in pricing errors, "
-            f"missing buyer-agent exposure, and weaker negotiation leverage. Flat-fee MLS listings ($500–$3,500 one-time) are a middle option — "
+            f"Yes. Selling on your own is legal in New York. You handle the pricing, marketing, showings and negotiating yourself, "
+            f"and your home isn't on the MLS unless a broker lists it. Compare what each way would leave you after costs before you decide. Flat-fee MLS listings ($500–$3,500 one-time) are a middle option — "
             f"you get on MLS without full-service representation. We offer flat-fee for {name} sellers who prefer this path."
         ),
     ]
@@ -320,13 +320,13 @@ def seller_html(nb: dict) -> str:
 
 <section>
   <h2>Seller Closing Costs in {name}</h2>
-  <p>Plan for 8–10% of sale price in seller-side closing costs:</p>
+  <p>Here is what sellers usually pay. Add up the items for your sale:</p>
   <ul>
     <li>Real estate commission (negotiable; full-service typically 4–6% total)</li>
     <li>NY State transfer tax: 0.4% of sale price</li>
     {NYC_TRANSFER_TAX[nb['is_li']]}
     <li>Seller attorney: $1,500–$3,500</li>
-    <li>Title cure costs (varies)</li>
+    <li>The cost of fixing any title problem (varies)</li>
     <li>Co-op flip tax (if applicable; 1–3% of sale)</li>
   </ul>
   <p>Use the <a href="/calculators/closing-costs.html">NYC closing costs calculator</a> for a property-specific estimate.</p>
