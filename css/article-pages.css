@@ -1,0 +1,34 @@
+/* Shared by the sell, rent, street, blog, calculator and other article pages.
+   Loaded after each page's own styles. */
+
+/* White text on the old bright green was too faint. */
+:root { --green: #007a3d; }
+
+/* The general rule turns links green when pointed at or tapped.
+   On the green call button that hid the phone number. */
+.btn:hover { background: #005f2d; color: #fff; }
+header a:hover, footer a:hover { color: #fff; text-decoration: underline; }
+
+.post-card .meta { color: #666; }
+
+/* A phone number in a sentence stays on one line. */
+a[href^="tel:"]:not(.btn) { white-space: nowrap; }
+
+/* Phones: name and phone number on one row, page links below. */
+@media (max-width: 600px) {
+  .header-inner { position: relative; flex-wrap: wrap; }
+  header nav { display: flex; flex-wrap: wrap; gap: 0 18px; width: 100%; }
+  header nav a { margin-left: 0; padding: 4px 0; white-space: nowrap; }
+  header nav a[href^="tel:"] { position: absolute; top: -4px; right: 24px; font-weight: 600; }
+}
+
+/* Smallest phones: long words, the email address and five-column tables no longer push the page sideways. */
+@media (max-width: 374px) {
+  body { overflow-wrap: break-word; }
+  header .logo { font-size: 14px; }
+  header nav a[href^="tel:"] { right: 16px; }
+  .btn { max-width: 100%; padding-left: 16px; padding-right: 16px; }
+  section td { overflow-wrap: anywhere; }
+  article table { display: block; overflow-x: auto; font-size: 12px; }
+  article table th, article table td { padding-left: 4px; padding-right: 4px; }
+}
