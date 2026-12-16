@@ -12,6 +12,7 @@ Each page has:
 from __future__ import annotations
 import datetime as dt
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -35,7 +36,7 @@ GUIDES = [
             ("Professional photography + staging", "Pro photos: $300–$800. Staging is optional: $1,500–$5,000 if the home is empty.", "PT3H", 2500),
             ("Write listing copy + price", "List Thursday morning for max weekend showing volume. Price within 2% of recent sold comps for first-14-day momentum.", "PT2H", 0),
             ("MLS + syndication exposure", "OneKey® MLS placement → auto-syndicates to Zillow, Realtor.com, Homes.com. Add StreetEasy for NYC listings.", "PT1H", 0),
-            ("Showings + open house", "Plan an open house for the first weekend. Ask every buyer for the same things, such as a pre-approval letter or proof of funds.", "P14D", 0),
+            ("Showings + open house", "Plan an open house for the first weekend. Pre-screen attendees by mortgage pre-approval.", "P14D", 0),
             ("Offer review + acceptance", "Your attorney usually prepares the contract of sale, and the buyer's attorney negotiates it before anyone signs. If you are selling a one- to four-family home, give the buyer your completed Property Condition Disclosure Statement before the buyer signs, unless your sale is exempt. Don't sign any paper from a buyer until your attorney has read it.", "P1W", 0),
             ("Attorney coordination + closing", "60–90 days from contract to close. Attorney handles title cure, payoffs, escrows. Before you send or receive a wire, call your attorney at a number you already know and confirm the instructions.", "P75D", 2500),
         ],
@@ -137,6 +138,19 @@ GUIDES = [
 ]
 
 
+TIME_UNITS = {"M": "minute", "H": "hour", "D": "day", "W": "week"}
+
+
+def time_line(dur: str, cost: int) -> str:
+    """The line under a step: PT45M becomes "45 minutes". A step that takes no time gets no line."""
+    code = re.fullmatch(r"PT?(\d+)([MHDW])", dur)
+    if code and code.group(1) == "0":
+        return ""
+    if code:
+        dur = f"{code.group(1)} {TIME_UNITS[code.group(2)]}{'' if code.group(1) == '1' else 's'}"
+    return f'\n<p class="step-meta">Estimated time: {dur}{f" · ~${cost}" if cost else ""}</p>'
+
+
 def render(g: dict) -> str:
     slug = g["slug"]
     canonical = f"https://nitingadura.com/{slug}.html"
@@ -144,13 +158,11 @@ def render(g: dict) -> str:
 
     steps_html = ""
     for i, (name, text, dur, cost) in enumerate(g["steps"], 1):
-        cost_str = f" · ~${cost}" if cost else ""
         steps_html += f"""<div class="step">
 <div class="step-num">{i}</div>
 <div class="step-body">
 <h3>{name}</h3>
-<p>{text}</p>
-<p class="step-meta">Estimated time: {dur} {cost_str}</p>
+<p>{text}</p>{time_line(dur, cost)}
 </div>
 </div>"""
 
