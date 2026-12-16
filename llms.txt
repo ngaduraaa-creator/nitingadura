@@ -14,7 +14,7 @@
 - Same 88 neighborhoods covered with landlord-specific content
 - Tenant screening (source-of-income protection, credit check, income verification)
 - Rent stabilization rules, broker fee disclosure (NYC FARE Act, in effect since June 11, 2025)
-- Each guide: estimated median rent + landlord process + legal compliance
+- Each guide: landlord process + New York rental rules
 
 **Real estate calculators (NY-specific)** — https://nitingadura.com/calculators/
 - Mortgage calculator with NY mortgage recording tax built in

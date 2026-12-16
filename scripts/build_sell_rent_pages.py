@@ -91,11 +91,6 @@ def fmt_price(n: int) -> str:
     return f"${n//1000}K"
 
 
-def estimate_rent(median_sale_price: int) -> int:
-    """Estimate median rent based on sale price (NY metro: ~0.42%/mo of sale price)."""
-    return int(median_sale_price * 0.0042 / 100) * 100
-
-
 def price_tier(median: int) -> str:
     if median < 600_000:
         return "low"
@@ -410,7 +405,7 @@ def rental_html(nb: dict) -> str:
     slug = nb["slug"]
     borough = nb["borough"]
     median = nb.get("median", 720000)
-    rent_est = estimate_rent(median)
+    place = name if name.endswith(f"({borough})") else f"{name} ({borough})"
     zips = nb.get("zips", [])
     tier = price_tier(median)
     tips_template = RENTAL_TIPS[tier]
@@ -427,8 +422,8 @@ def rental_html(nb: dict) -> str:
 
     answer_first = (
         f"<strong>How do I rent out my apartment in {name}?</strong> "
-        f"Median rental price in {name} ({borough}) is approximately ${rent_est:,}/month for a 2-bedroom, "
-        f"with most well-presented units leasing within 14–21 days. The process: pricing against comparable rentals "
+        f"Rents in {place} vary by block, size and condition, so start with recent rentals near your home. "
+        f"Most well-presented units lease within 14–21 days. The process: pricing against comparable rentals "
         f"in the same ZIP, professional photos, MLS + StreetEasy + Zillow exposure, tenant screening (credit, income, references), "
         f"and lease execution. Nitin Gadura at Gadura Real Estate, LLC handles {name} rentals end-to-end with "
         f"multilingual tenant screening — call <a href=\"tel:+19177050132\">(917) 705-0132</a>."
@@ -443,9 +438,9 @@ def rental_html(nb: dict) -> str:
     faqs = [
         (
             f"What is the average rent in {name}?",
-            f"Median 2-bedroom rent in {name} is approximately ${rent_est:,}/month based on 2026 market data. "
-            f"1-bedrooms typically run 70–80% of that figure; 3-bedrooms run 130–150%. "
-            f"Specific rent depends on building amenities, condition, and floor."
+            f"Rents in {name} vary by block, size, condition and floor, so one average can mislead you. "
+            f"Before you set a price, look at recent rentals of the same size near your home. "
+            f"We can pull them for you."
         ),
         (
             f"What does it cost to list my {name} apartment for rent?",
@@ -471,7 +466,7 @@ def rental_html(nb: dict) -> str:
     canonical = f"https://nitingadura.com/rent/{slug}.html"
     title = f"Rent Out Your {name} Apartment — 2026 Process, Pricing | Nitin Gadura"
     meta_desc = (
-        f"Rent out your {name}, {borough} apartment. Median ~${rent_est:,}/mo. "
+        f"Rent out your {name}, {borough} apartment. Priced from recent nearby rentals. "
         f"Full-service tenant screening. Multilingual. (917) 705-0132."
     )[:155]
 
@@ -576,7 +571,6 @@ def rental_html(nb: dict) -> str:
 <section>
   <h2>{name} Rental Market Snapshot</h2>
   <div class="facts">
-    <div class="fact"><div class="label">Median 2BR Rent</div><div class="value">${rent_est:,}/mo</div></div>
     <div class="fact"><div class="label">Borough / County</div><div class="value">{borough}</div></div>
     <div class="fact"><div class="label">Typical Days to Lease</div><div class="value">14–21</div></div>
     <div class="fact"><div class="label">Median Sale Price</div><div class="value">{fmt_price(median)}</div></div>
@@ -587,7 +581,7 @@ def rental_html(nb: dict) -> str:
 <section>
   <h2>{name} Rental Pricing Strategy</h2>
   <p>The 14-day rule: well-priced rentals get applications within 2 weeks. Listings priced 5–10% above market sit 30+ days, costing the equivalent of 1–2 months of vacancy by the time they finally lease.</p>
-  <p>For a 2-bedroom in {name} at the ${rent_est:,}/mo range, comparable rentals in your specific ZIP and building tier give the cleanest pricing signal. We pull rent comps for every {name} listing engagement.</p>
+  <p>For a 2-bedroom in {name}, comparable rentals in your specific ZIP and building tier give the cleanest pricing signal. We pull rent comps for every {name} listing engagement.</p>
 </section>
 
 <section>
@@ -630,7 +624,7 @@ def rental_html(nb: dict) -> str:
 <footer>
   <div class="container">
     <p><strong>Gadura Real Estate, LLC</strong> · 106-09 101st Ave, Ozone Park, NY 11416 · NYS Real Estate Principal Office #109926909 · © 2026</p>
-    <p>Rent estimates derived from sale-price ratios. For property-specific rent comps, request a free analysis.</p>
+    <p>For recent rentals near your property, request a free analysis.</p>
   </div>
 </footer>
 </body>
