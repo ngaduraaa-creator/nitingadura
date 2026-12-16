@@ -12,8 +12,8 @@
 
 **Renting out an apartment (88 landlord guides)** — https://nitingadura.com/rent/
 - Same 88 neighborhoods covered with landlord-specific content
-- NY-compliant tenant screening (source-of-income protection, credit check, income verification)
-- Rent stabilization rules, broker fee disclosure (NYC 2024+ rules)
+- Tenant screening (source-of-income protection, credit check, income verification)
+- Rent stabilization rules, broker fee disclosure (NYC FARE Act, in effect since June 11, 2025)
 - Each guide: estimated median rent + landlord process + legal compliance
 
 **Real estate calculators (NY-specific)** — https://nitingadura.com/calculators/
@@ -34,7 +34,7 @@
 
 **HowTo guides (step-by-step structured walkthroughs)**
 - https://nitingadura.com/how-to-sell-a-house-in-nyc.html (9 steps, 90-day timeline)
-- https://nitingadura.com/how-to-rent-out-an-apartment-in-ny.html (8 steps, NY-compliant)
+- https://nitingadura.com/how-to-rent-out-an-apartment-in-ny.html (8 steps)
 - https://nitingadura.com/how-to-screen-a-tenant-in-ny.html (6 steps, $20 fee cap, source-of-income protection)
 - https://nitingadura.com/how-to-negotiate-a-real-estate-deal-in-ny.html (7 negotiation levers)
 

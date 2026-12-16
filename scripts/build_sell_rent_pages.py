@@ -359,19 +359,49 @@ def seller_html(nb: dict) -> str:
 RENTAL_TIPS = {
     "low": [
         "Most {name} rentals are 1-bed and 2-bed units in 2-fam / 3-fam houses or small apartment buildings. Tenant credit-score minimums typically 650+.",
-        "Rent stabilization rules apply in pre-1974 buildings with 6+ units. Verify the building's status BEFORE marketing.",
-        "Section 8 / CityFHEPS vouchers are accepted by most landlords here. Source-of-income discrimination is illegal in NY.",
+        "{stabilization_tip}",
+        "Most landlords can't turn someone away for paying with a housing voucher. Source-of-income discrimination is illegal in NY.",
     ],
     "mid": [
-        "Mid-tier {name} rentals attract dual-income professional tenants. Standard requirement: 40x rent/year combined income.",
+        "Many landlords look for yearly income of 40 times the monthly rent. Most landlords can't turn someone away for paying with a housing voucher. Don't use the income rule to shut out voucher holders.",
         "Most listings rent within 21 days at fair market value. Pricing 5–10% above comps adds 30+ days vacancy.",
         "Photography matters more than for sale listings — renters scan listings 3x faster than buyers and decide on photos.",
     ],
     "high": [
-        "Upper-tier {name} rentals serve high-net-worth tenants. Typical broker fee: 1 month's rent (paid by tenant or split).",
-        "Furnished short-term may net 25–40% more than long-term lease but add management overhead.",
-        "Background + credit + employment verification is standard. Co-signers required for tenants with insufficient income history.",
+        "{fee_tip}",
+        "{short_stay_tip}",
+        "{screening_tip}",
     ],
+}
+
+
+# Broker-fee, short-term rental and criminal-history rules differ between New York City and Long Island.
+# Sources, read December 15, 2026: the official pages linked below.
+RENTAL_RULES = {
+    "city": {
+        "fee": "It depends on the service you want. Fees are negotiable and agreed in writing before we start. In New York City, the landlord pays the agent the landlord hires. That fee can't be passed on to the tenant, and every listing has to show any fees the tenant would pay (FARE Act, in effect since June 11, 2025).",
+        "intro": "State and city rules require landlords to:",
+        "records": 'Check criminal history only after making a conditional offer. Only some convictions count, and arrests never do (<a href="https://www.nyc.gov/site/cchr/media/fair-chance-housing-campaign.page" rel="noopener">city rules</a>)',
+        "fee_tip": 'In New York City, the landlord pays the agent the landlord hires. The fee can\'t be passed on to the tenant (<a href="https://www.nyc.gov/site/dca/about/FAQ-Broker-Fees.page" rel="noopener">city FAQ</a>).',
+        "short_stay_tip": 'In New York City, you can\'t rent out a whole home for fewer than 30 days. A shorter stay is allowed only if you live in the same apartment or home, stay there with your guests, host no more than two guests and register with the city (<a href="https://www.nyc.gov/site/specialenforcement/hosting-STRs/what-is-local-law-18.page" rel="noopener">city rules</a>).',
+        "screening_tip": "Credit and income checks are standard. Most landlords can't turn someone away for paying with a housing voucher.",
+    },
+    "island": {
+        "fee": "It depends on the service you want. Fees are negotiable and agreed in writing before we start, including who pays them.",
+        "intro": "NY State requires landlords to:",
+        "records": 'Leave out past arrests that didn\'t lead to a conviction, and sealed records. Don\'t ask about them or act on them (<a href="https://www.nysenate.gov/legislation/laws/EXC/296" rel="noopener">state law</a>)',
+        "fee_tip": "Agree on your agent's fee, and who pays it, in writing before you list.",
+        "short_stay_tip": "Furnished and short-term rentals take more work. Check your town's or village's rental rules first.",
+        "screening_tip": "Credit and income checks are standard. Most landlords can't turn someone away for paying with a housing voucher. A co-signer can help an applicant with a short income history.",
+    },
+}
+# Update this date when the rules are checked again.
+RULES_CHECKED = "Rental rules checked December 15, 2026."
+ISLAND_COUNTIES = ("Nassau County", "Suffolk County")
+STABILIZATION_TIPS = {
+    "city": 'Rent stabilization typically covers buildings with 6+ units built before 1974. Check the building\'s status before you list (<a href="https://hcr.ny.gov/rent-stabilization-and-emergency-tenant-protection-act" rel="noopener">state rules</a>).',
+    "Nassau County": 'Rent stabilization covers some older buildings with 6+ units in parts of Nassau County. Check the building\'s status before you list (<a href="https://hcr.ny.gov/rent-stabilization-and-emergency-tenant-protection-act" rel="noopener">state rules</a>).',
+    "Suffolk County": 'Rent stabilization covers New York City and parts of some other counties. Suffolk County is not on the state\'s list (<a href="https://hcr.ny.gov/rent-stabilization-and-emergency-tenant-protection-act" rel="noopener">state rules</a>).',
 }
 
 
@@ -384,7 +414,15 @@ def rental_html(nb: dict) -> str:
     zips = nb.get("zips", [])
     tier = price_tier(median)
     tips_template = RENTAL_TIPS[tier]
-    tips = [t.replace("{name}", name) for t in tips_template]
+    rules = RENTAL_RULES["island" if borough in ISLAND_COUNTIES else "city"]
+    tips = [
+        t.replace("{name}", name)
+        .replace("{fee_tip}", rules["fee_tip"])
+        .replace("{short_stay_tip}", rules["short_stay_tip"])
+        .replace("{screening_tip}", rules["screening_tip"])
+        .replace("{stabilization_tip}", STABILIZATION_TIPS.get(borough, STABILIZATION_TIPS["city"]))
+        for t in tips_template
+    ]
     today = dt.date.today().isoformat()
 
     answer_first = (
@@ -411,9 +449,7 @@ def rental_html(nb: dict) -> str:
         ),
         (
             f"What does it cost to list my {name} apartment for rent?",
-            "Listing-only flat-fee services run $200–$500 (you handle showings + screening). "
-            "Full-service representation typically charges 1 month's rent (paid by tenant per NY's 2024 broker-fee rules) or 1 month's rent paid by landlord. "
-            "We offer both for {name} landlords."
+            rules["fee"]
         ),
         (
             f"How long does it take to find a tenant in {name}?",
@@ -422,9 +458,10 @@ def rental_html(nb: dict) -> str:
         ),
         (
             f"What tenant screening should I do in {name}?",
-            "Standard NY tenant screening: credit check (650+ score typical), employment verification, "
-            "income verification (40x monthly rent annually), 2 prior landlord references, and ID verification. "
+            "Standard NY tenant screening: credit check (650+ score typical), proof of a job or other lawful income (40x monthly rent annually is typical), "
+            "2 prior landlord references, and ID verification. "
             "Source-of-income discrimination is illegal in NY — Section 8 / CityFHEPS / SSDI must be accepted equally."
+            " If an applicant has a housing voucher, don't use an income minimum or a credit-score cutoff, and don't require a co-signer. If the voucher covers the full rent, don't turn them down over credit at all."
         ),
     ]
     faq_html = "\n".join(
@@ -528,7 +565,7 @@ def rental_html(nb: dict) -> str:
 <section class="hero">
   <div class="container">
     <h1>Rent Out Your {name} Apartment — 2026 Guide</h1>
-    <p style="opacity:.95">By Nitin Gadura, NYS Salesperson #10401383405. Last reviewed {today}.</p>
+    <p style="opacity:.95">By Nitin Gadura, NYS Salesperson #10401383405. {RULES_CHECKED}</p>
   </div>
 </section>
 <div class="container">
@@ -562,15 +599,18 @@ def rental_html(nb: dict) -> str:
 
 <section>
   <h2>NY Tenant Screening — Legal Requirements</h2>
-  <p>NY State requires landlords to:</p>
+  <p>{rules["intro"]}</p>
   <ul>
     <li>Apply consistent screening criteria to all applicants (no source-of-income discrimination)</li>
     <li>Accept Section 8, CityFHEPS, SSDI, child-support income equally</li>
-    <li>Provide written denial reason within 30 days if rejecting</li>
-    <li>Cap application fees at $20 per applicant</li>
-    <li>Comply with the NY Tenant Protection Act (rent stabilization rules)</li>
+    <li>Avoid income rules that shut out voucher holders, such as 40x the full rent (<a href="https://dhr.ny.gov/section8" rel="noopener">state guidance</a>)</li>
+    <li>Never turn someone down because of a past or pending landlord-tenant court case (<a href="https://www.nysenate.gov/legislation/laws/RPP/227-F" rel="noopener">state law</a>)</li>
+    <li>{rules["records"]}</li>
+    <li>Charge no more than the actual cost of credit and background checks, up to $20 per applicant</li>
+    <li>Follow the NY Tenant Protection Act, such as the one-month cap on security deposits, and rent stabilization rules where they apply</li>
   </ul>
-  <p>We handle compliant {name} tenant screening including credit, income verification, employment verification, and 2 prior-landlord references.</p>
+  <p>Rules checked December 15, 2026. This is general information, not legal advice, and some homes are exempt.</p>
+  <p>We handle {name} tenant screening, including credit, proof of income and 2 prior-landlord references.</p>
 </section>
 
 <section>

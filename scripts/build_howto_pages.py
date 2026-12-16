@@ -18,6 +18,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TODAY = dt.date.today().isoformat()
 
+# Shown under the headline and under the questions on the two landlord guides. Update both dates when the rules are checked again.
+LANDLORD_CHECKED = "Rental rules checked December 15, 2026."
+LANDLORD_NOTE = '<p style="font-size:14px;color:#555;margin-top:24px">Rules checked December 15, 2026. This page is general information, not legal advice, and some homes are exempt. Ask a New York attorney about your situation.</p>'
+
 GUIDES = [
     {
         "slug": "how-to-sell-a-house-in-nyc",
@@ -51,58 +55,60 @@ GUIDES = [
     },
     {
         "slug": "how-to-rent-out-an-apartment-in-ny",
+        "note": LANDLORD_NOTE,
         "h1": "How to Rent Out an Apartment in NY — 8-Step Landlord Guide",
         "title": "How to Rent Out an Apartment in NY in 2026 — Landlord Process | Nitin Gadura",
         "intent": "First-time and small landlords learning the NY rental process",
-        "intro": "Renting out an apartment in NY in 2026 has changed dramatically since the 2019 Housing Stability and Tenant Protection Act and the 2024 NYC broker-fee rules. Here's the legal-compliant 8-step process.",
+        "intro": "Renting out an apartment in New York changed after the 2019 Housing Stability and Tenant Protection Act and New York City's 2025 broker-fee law (FARE Act). Here's the 8-step process.",
         "total_time": "P30D",
         "tool_needed": "NY-licensed broker (recommended), tenant screening service, lease forms",
         "steps": [
-            ("Verify rent stabilization status", "Check at NYC Rent Guidelines Board or HCR registry. Pre-1974 buildings with 6+ units are typically stabilized. Stabilized units have annual increase caps.", "PT1H", 0),
+            ("Verify rent stabilization status", "In New York City, check the Rent Guidelines Board's list of buildings, then ask the state agency HCR about the apartment itself. Buildings with 6+ units built before 1974 are typically stabilized. Parts of Nassau County also have rent stabilization. Suffolk County is not on the state's list. Stabilized units have annual increase caps.", "PT1H", 0),
             ("Set rent based on comps", "Pull comparable rentals in same ZIP, building tier, and bedroom count. Pricing 5–10% above market adds 30+ days vacancy.", "PT45M", 0),
             ("Photography + listing prep", "Professional photos (or high-quality phone shots in good light). Renters scan listings 3x faster than buyers — visuals matter most.", "PT2H", 200),
             ("List on MLS + StreetEasy + Zillow", "Cross-post for max exposure. NYC: StreetEasy is dominant. LI: Zillow + Realtor.com.", "PT1H", 0),
-            ("Tenant screening (NY-compliant)", "Credit (650+ typical), employment + income verification (40x rent), 2 prior-landlord refs, ID. Application fee capped at $20 per applicant.", "PT3D", 50),
-            ("Apply equally — source-of-income protection", "Section 8, CityFHEPS, SSDI, child support must be considered equally. Refusing voucher tenants is illegal in NY State + NYC.", "ongoing", 0),
-            ("Lease execution", "1 or 2 year lease standard. Must include landlord disclosure (LL §235-f), security deposit terms, rent stabilization status if applicable.", "PT1H", 0),
-            ("Move-in + collect deposits", "First month + security (capped at 1 month's rent). Document apartment condition with dated photos for security-deposit return later.", "PT1H", 0),
+            ("Screen applicants", "Credit (650+ typical), proof of a job or other lawful income (40x rent typical), up to 2 prior-landlord refs, ID. Application fee: the actual cost of the checks, up to $20 per applicant. In New York City, most landlords can check criminal history only after making a conditional offer. Only some convictions count, and arrests never do.", "PT3D", 0),
+            ("Apply equally — source-of-income protection", "Section 8, CityFHEPS, SSDI, child support must be considered equally. Refusing voucher tenants is illegal in NY State + NYC. If an applicant has a housing voucher, don't use an income minimum or a credit-score cutoff, and don't require a co-signer. If the voucher covers the full rent, don't turn them down over credit at all.", "ongoing", 0),
+            ("Lease execution", "1 or 2 year lease standard. State law requires several notices with every residential lease. They include whether the home has a working sprinkler system (in bold type), the home's flood history and risk, and whether the Good Cause Eviction law covers it. In New York City, also give the tenant a written list of every fee they must pay. The tenant signs it before signing the lease. Give the tenant a copy and keep yours for three years. Include the security deposit terms and, if it applies, the rent stabilization status.", "PT1H", 0),
+            ("Move-in + collect deposits", "First month + security (capped at 1 month's rent). In New York City, most landlords must accept a security deposit voucher instead of cash. Document apartment condition with dated photos for security-deposit return later.", "PT1H", 0),
         ],
         "faqs": [
             ("Can I refuse a Section 8 voucher tenant in NY?",
-             "No. Source-of-income discrimination is illegal in NY State + NYC. Section 8, CityFHEPS, SSDI, and child support must be considered equally with cash-paying applicants. Violations: up to $250K per case."),
+             "Almost never. Source-of-income discrimination is illegal in NY State + NYC, with a few narrow exceptions. Ask an attorney before assuming one applies to you. Section 8, CityFHEPS, SSDI, and child support must be considered equally with cash-paying applicants. In New York City, fines can reach $250,000 for a willful violation."),
             ("How much can I charge for a security deposit in NY?",
              "Capped at 1 month's rent (NY State Tenant Protection Act 2019). Must be returned within 14 days of move-out with itemized written deduction list."),
             ("How long does it take to rent an apartment in NY?",
              "Well-priced apartments typically lease within 14–21 days. Time to keys-in-hand: 30–45 days from listing through credit check, lease execution, and move-in."),
             ("Who pays the broker fee in NYC?",
-             "As of 2024 NYC law, the party who hired the broker pays. Landlord-side brokers cannot bill tenants for the rental commission. Tenant-side brokers (renter-hired) can charge tenants."),
+             "Since June 11, 2025, the party who hired the broker pays (FARE Act). Landlord-side brokers cannot bill tenants for the rental commission. Tenant-side brokers (renter-hired) can charge tenants."),
         ],
     },
     {
         "slug": "how-to-screen-a-tenant-in-ny",
-        "h1": "How to Screen a Tenant in NY — Legal-Compliant 6-Step Process",
-        "title": "How to Screen a Tenant in NY (2026 Compliance) | Nitin Gadura",
+        "note": LANDLORD_NOTE,
+        "h1": "How to Screen a Tenant in New York: 6 Steps",
+        "title": "How to Screen a Tenant in New York: 6 Steps | Nitin Gadura",
         "intent": "Landlords avoiding NY tenant-screening violations",
-        "intro": "NY tenant screening has the strictest legal requirements in the country. Source-of-income protection, $20 application fee cap, written-denial-reason rule, and the 2024 NYC broker-fee disclosure all create traps for unwary landlords. Here's the 6-step compliant process.",
+        "intro": "New York State has strict tenant screening rules: a $20 cap on application fees, protection for voucher holders, and limits on the use of past court cases. New York City adds its own rules on criminal history and broker fees. Here's the 6-step process.",
         "total_time": "P5D",
         "tool_needed": "Background check service (TransUnion SmartMove, RentSpree, etc.)",
         "steps": [
-            ("Set written screening criteria BEFORE listing", "Required: minimum credit, income multiple, prior eviction status, criminal background limits. Apply identically to every applicant.", "PT2H", 0),
-            ("Cap application fee at $20", "NY State law caps fees at $20 per applicant. No 'processing,' 'admin,' or 'background-check' fees beyond this. Fees above $20 = lawsuit-bait.", "PT0M", 0),
-            ("Pull credit + verify income", "650+ typical for market-rate. Income: 40x monthly rent (single tenant) or 36x combined (multiple tenants). Verify last 30 days of income.", "PT24H", 35),
-            ("Verify employment + landlord references", "Call current employer (verify position + tenure). Call 2 prior landlords (verify on-time payments + condition of unit at move-out).", "PT2H", 0),
-            ("Apply criteria equally — no protected-class discrimination", "Federal + NY State + NYC anti-discrimination: race, color, national origin, religion, sex, familial status, disability, source of income, sexual orientation, gender identity, age, marital status, military status. Same criteria for everyone.", "ongoing", 0),
-            ("Provide written denial reason within 30 days if rejecting", "NY law requires written reason. 'Insufficient income' is acceptable; 'too many kids in the household' is illegal (familial status protection).", "PT30M", 0),
+            ("Set written screening criteria BEFORE listing", "Write down your credit and income standards and use them the same way for every applicant, with the exceptions in step 5. State law bars turning someone down because of a past or pending landlord-tenant court case. If you order a tenant screening report and then say no, the law presumes a court case was why, unless you can show a different reason. Anywhere in New York State, don't ask about or act on a past arrest that didn't lead to a conviction, or a sealed record. In New York City, most landlords can check criminal history only after making a conditional offer. Even then, only some convictions count, arrests and pending cases never do, and you must follow the city's notice steps before you withdraw the offer.", "PT2H", 0),
+            ("Cap application fee at $20", "State law limits the fee to what the credit and background checks cost you, up to $20 per applicant. No 'processing,' 'admin,' or 'background-check' fees beyond this. You can collect it only if you give the applicant a copy of the report and the receipt. Waive it if the applicant gives you a credit or background report from the past 30 days.", "PT0M", 0),
+            ("Pull credit + verify income", "650+ typical for market-rate. Income: 40x monthly rent (single tenant) or 36x combined (multiple tenants). Verify last 30 days of income. If an applicant has a housing voucher, don't use an income minimum or a credit-score cutoff, and don't require a co-signer. If the voucher covers the full rent, don't turn them down over credit at all.", "PT24H", 0),
+            ("Verify employment + landlord references", "Call the current employer (verify position + tenure), or accept proof of other lawful income, such as Social Security. Call up to 2 prior landlords, if the applicant has them (verify on-time payments + condition of unit at move-out). If not, accept other references.", "PT2H", 0),
+            ("Apply criteria equally — no protected-class discrimination", "Federal + NY State + NYC anti-discrimination: race, color, national origin, religion, sex, familial status, disability, source of income, sexual orientation, gender identity, age, marital status, military status, citizenship or immigration status, being a victim of domestic violence, and others. Use the same criteria for everyone, with two exceptions: the voucher adjustments in step 3, and reasonable changes to your rules for a person with a disability, such as allowing an assistance animal.", "ongoing", 0),
+            ("Send the required notice if a report led to your decision", "If a credit or background report is any part of why you say no, ask for a co-signer or charge more, federal law requires you to give the applicant an adverse action notice. Keep a written record of your reason. 'Too many kids in the household' is illegal (familial status protection).", "PT30M", 0),
         ],
         "faqs": [
             ("What's the $20 application fee cap in NY?",
-             "NY State law caps tenant application fees at $20 per applicant. This includes credit-check costs. Landlords must absorb screening costs above $20. Fees above the cap can trigger fines up to $1,000 per violation."),
+             "State law caps the fee at the actual cost of the credit and background checks or $20 per applicant, whichever is less. Landlords must absorb screening costs above $20. You can collect the fee only if you give the applicant a copy of the report and the receipt, and you must waive it if the applicant gives you a report from the past 30 days."),
             ("Can I refuse a tenant with bad credit?",
-             "Yes — IF you apply the same credit standard to every applicant AND provide written denial reason. You cannot use 'bad credit' selectively against protected classes."),
+             "Often, yes, if you use the same credit standard for every applicant. Housing vouchers are different: don't use a credit-score cutoff for a voucher holder, and if the voucher covers the full rent, don't turn them down over credit at all. If a credit report is any part of why you say no or ask for a co-signer, federal law requires you to give the applicant an adverse action notice. You cannot use 'bad credit' selectively against protected classes."),
             ("Do I have to accept Section 8 vouchers in NY?",
-             "Yes. Source-of-income protection is statewide. Section 8, CityFHEPS, SSDI, child support, alimony, veteran benefits all protected. Refusing a voucher tenant if other criteria are met is illegal."),
+             "Almost always, yes. Source-of-income protection is statewide, with a few narrow exceptions. Ask an attorney before assuming one applies to you. Section 8, CityFHEPS, SSDI, child support, alimony, veteran benefits all protected. Refusing a voucher tenant if other criteria are met is illegal."),
             ("How fast can I run NY tenant screening?",
-             "Standard: 1–3 business days (credit pull + employment verification). Rush: same-day with services like SmartMove ($40 fee)."),
+             "Usually 1–3 business days for the credit check and proof of income. Some online services are faster. Whatever the service costs, you can't charge the applicant more than $20."),
         ],
     },
     {
@@ -258,7 +264,7 @@ def render(g: dict) -> str:
 <section class="hero">
   <div class="container">
     <h1>{g['h1']}</h1>
-    <p style="opacity:.95">For {g['intent']}. By Nitin Gadura, NYS Salesperson #10401383405. Last reviewed {TODAY}.</p>
+    <p style="opacity:.95">For {g['intent']}. By Nitin Gadura, NYS Salesperson #10401383405. {LANDLORD_CHECKED if g.get('note') else f'Last reviewed {TODAY}.'}</p>
   </div>
 </section>
 <div class="container">
@@ -272,7 +278,7 @@ def render(g: dict) -> str:
 
 <h2>Frequently Asked Questions</h2>
 {faq_html}
-
+{g.get('note', '')}
 </article>
 
 <div class="cta">

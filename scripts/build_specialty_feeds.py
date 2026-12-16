@@ -42,7 +42,7 @@ def build_image_sitemap() -> str:
             ("/nitin-gadura.jpg", "Nitin Gadura — selling NYC + Long Island homes since 2018"),
         ],
         "rent/index.html": [
-            ("/nitin-gadura.jpg", "Nitin Gadura — landlord representation NY-compliant"),
+            ("/nitin-gadura.jpg", "Nitin Gadura — landlord representation"),
         ],
     }
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -77,7 +77,7 @@ def build_rss() -> str:
     """RSS feed of seller + rental hubs + key landing pages."""
     items = [
         ("/sell/", "Sell Your Home — NYC + Long Island Guide", "Comprehensive seller guides for 88 NYC and Long Island neighborhoods. Real medians, full-service vs flat-fee options."),
-        ("/rent/", "Rent Out Your Apartment — NY Landlord Guide", "Landlord guides covering NY-compliant tenant screening, rent pricing, lease execution across 88 neighborhoods."),
+        ("/rent/", "Rent Out Your Apartment — NY Landlord Guide", "Landlord guides covering tenant screening, rent pricing, lease execution across 88 neighborhoods."),
         ("/calculators/", "NY Real Estate Calculators", "Free NY-specific real estate calculators: mortgage, mansion tax, NYC closing costs, rent-vs-buy, FHA self-sufficiency, 1031 exchange timeline."),
         ("/streets/", "NYC + LI Commercial Corridors", "Real estate guides for Liberty Avenue, Hillside Avenue, Queens Boulevard, Northern Boulevard, Hempstead Turnpike."),
         ("/glossary.html", "NY Landlord & Tenant Glossary", "50+ NY rental terms explained: rent stabilization, source-of-income protection, security deposit cap, broker fee rules."),
@@ -132,7 +132,7 @@ def build_json_feed() -> str:
         ],
         "items": [
             {"id": f"{DOMAIN}/sell/", "url": f"{DOMAIN}/sell/", "title": "Sell Your Home — NYC + LI", "summary": "88 neighborhood-specific seller guides.", "date_published": f"{TODAY}T09:00:00Z", "tags": ["seller", "NYC", "Long Island"]},
-            {"id": f"{DOMAIN}/rent/", "url": f"{DOMAIN}/rent/", "title": "Rent Out Your Apartment — NY Landlord Guide", "summary": "NY-compliant landlord representation.", "date_published": f"{TODAY}T09:00:00Z", "tags": ["landlord", "rental"]},
+            {"id": f"{DOMAIN}/rent/", "url": f"{DOMAIN}/rent/", "title": "Rent Out Your Apartment — NY Landlord Guide", "summary": "New York landlord representation.", "date_published": f"{TODAY}T09:00:00Z", "tags": ["landlord", "rental"]},
             {"id": f"{DOMAIN}/calculators/", "url": f"{DOMAIN}/calculators/", "title": "NY Real Estate Calculators", "summary": "Mortgage, mansion tax, closing costs, more.", "date_published": f"{TODAY}T09:00:00Z", "tags": ["calculator"]},
             {"id": f"{DOMAIN}/streets/", "url": f"{DOMAIN}/streets/", "title": "NYC + LI Commercial Corridors", "summary": "5 high-traffic streets explained.", "date_published": f"{TODAY}T09:00:00Z", "tags": ["streets"]},
             {"id": f"{DOMAIN}/glossary.html", "url": f"{DOMAIN}/glossary.html", "title": "NY Landlord & Tenant Glossary", "summary": "50+ rental terms.", "date_published": f"{TODAY}T09:00:00Z", "tags": ["glossary"]},
