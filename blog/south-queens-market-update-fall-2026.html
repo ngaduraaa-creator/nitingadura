@@ -37,6 +37,7 @@
   table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
   th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border)}
   th{background:var(--light);font-family:Montserrat;color:var(--navy)}
+  @media(max-width:560px){table{font-size:13px}th,td{padding:9px 5px}}
   .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:24px 0}
   .stat-tile{background:var(--light);border-radius:8px;padding:16px;text-align:center}
   .stat-tile .val{font-family:Montserrat;font-weight:700;font-size:24px;color:var(--navy)}
@@ -48,6 +49,7 @@
   .sources a{text-decoration:underline}
   footer{background:var(--dark);color:rgba(255,255,255,.85);padding:32px 0;text-align:center;font-size:13px;margin-top:48px}
 </style>
+<link rel="stylesheet" href="/css/article-pages.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
