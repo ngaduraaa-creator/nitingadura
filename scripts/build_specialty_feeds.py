@@ -76,7 +76,7 @@ def build_news_sitemap() -> str:
 def build_rss() -> str:
     """RSS feed of seller + rental hubs + key landing pages."""
     items = [
-        ("/sell/", "Sell Your Home — NYC + Long Island Guide", "Comprehensive seller guides for 88 NYC and Long Island neighborhoods. Real medians, full-service vs flat-fee options."),
+        ("/sell/", "Sell Your Home — NYC + Long Island Guide", "Comprehensive seller guides for 88 NYC and Long Island neighborhoods. Real medians, closing costs and pricing strategy."),
         ("/rent/", "Rent Out Your Apartment — NY Landlord Guide", "Landlord guides covering NY-compliant tenant screening, rent pricing, lease execution across 88 neighborhoods."),
         ("/calculators/", "NY Real Estate Calculators", "Free NY-specific real estate calculators: mortgage, mansion tax, NYC closing costs, rent-vs-buy, FHA self-sufficiency, 1031 exchange timeline."),
         ("/streets/", "NYC + LI Commercial Corridors", "Real estate guides for Liberty Avenue, Hillside Avenue, Queens Boulevard, Northern Boulevard, Hempstead Turnpike."),
