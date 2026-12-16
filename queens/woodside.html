@@ -151,7 +151,7 @@
     .btn-gold-lg { display: inline-flex; align-items: center; background: var(--gold); color: var(--black); font-size: 14px; font-weight: 700; letter-spacing: 0.04em; padding: 16px 28px; border-radius: 4px; text-decoration: none; border: none; cursor: pointer; transition: opacity 0.2s, transform 0.15s; }
     .btn-gold-lg:hover { opacity: 0.88; transform: translateY(-1px); }
 
-    .stats-band { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--bd); }
+    .stats-band { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--bd); }
     .stat-cell { padding: 28px 24px; border-right: 1px solid var(--bd); }
     .stat-cell:last-child { border-right: none; }
     .stat-value { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; color: var(--white); display: block; line-height: 1.1; }
@@ -245,7 +245,7 @@
     .float-dot { width: 8px; height: 8px; background: var(--black); border-radius: 50%; opacity: 0.5; }
 
     @media (max-width: 1024px) { .about-grid { grid-template-columns: 1fr; } .about-sidebar { position: static; } .contact-grid { grid-template-columns: 1fr; } .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; } }
-    @media (max-width: 768px) { .nav-links { display: none; } .nav-phone { display: none; } .stats-band { grid-template-columns: repeat(2, 1fr); } .prop-grid { grid-template-columns: 1fr; } .why-grid { grid-template-columns: 1fr; } .footer-top { grid-template-columns: 1fr; } .form-row-2 { grid-template-columns: 1fr; } .float-btn span:last-child { display: none; } .float-btn { padding: 14px; border-radius: 50%; width: 52px; height: 52px; justify-content: center; } }
+    @media (max-width: 768px) { .nav-links { display: none; } .nav-phone { display: none; } .stats-band { grid-template-columns: repeat(2, 1fr); } .stat-cell:last-child { grid-column: 1 / -1; } .prop-grid { grid-template-columns: 1fr; } .why-grid { grid-template-columns: 1fr; } .footer-top { grid-template-columns: 1fr; } .form-row-2 { grid-template-columns: 1fr; } .float-btn span:last-child { display: none; } .float-btn { padding: 14px; border-radius: 50%; width: 52px; height: 52px; justify-content: center; } }
     @media (max-width: 480px) { .nav-inner { padding: 0 20px; } .hero-inner, .container { padding: 0 20px; } .breadcrumb-inner { padding: 0 20px; } .hero { padding: calc(var(--nav-h) + 48px) 0 48px; } }
 
     /* GOOGLE TRANSLATE — hide default bar */
@@ -591,10 +591,6 @@
         <span class="stat-value">$590/sf</span>
         <span class="stat-label">Avg. Price per Sq Ft</span>
       </div>
-      <div class="stat-cell">
-        <span class="stat-value">45+</span>
-        <span class="stat-label">Nitin's Woodside Transactions</span>
-      </div>
     </div>
   </div>
 </section>
@@ -688,7 +684,7 @@
       <div class="why-cell">
         <div class="why-num">01</div>
         <h3 class="why-title">Two-Family Investment Analysis</h3>
-        <p class="why-body">Woodside's two-family market attracts buyers ranging from first-time owner-occupants seeking rental income to experienced portfolio investors who run disciplined return analysis before every acquisition. I provide the numbers both need: actual rent rolls from comparable properties, expense projections based on real building cost data, cap rate and gross rent multiplier calculations, and a frank assessment of which blocks and configurations deliver the strongest returns. I do not present optimistic projections — I present the analysis I would want if the money were mine. This rigor builds trust and leads to better purchase decisions.</p>
+        <p class="why-body">Woodside's two-family market attracts buyers ranging from first-time owner-occupants seeking rental income to experienced portfolio investors who run disciplined return analysis before every acquisition. I provide the numbers both need: actual rent rolls from comparable properties, expense projections based on real building cost data, cap rate and gross rent multiplier calculations, and a frank assessment of which blocks and configurations deliver the strongest returns. I do not present optimistic projections — I present the analysis I would want if the money were mine.</p>
       </div>
       <div class="why-cell">
         <div class="why-num">02</div>

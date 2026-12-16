@@ -346,7 +346,7 @@
     /* ── STATS BAND ── */
     .stats-band {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       border-top: 1px solid var(--bd);
     }
     .stat-cell {
@@ -827,7 +827,7 @@
     @media (max-width: 768px) {
       .nav-links { display: none; }
       .nav-phone { display: none; }
-      .stats-band { grid-template-columns: repeat(2, 1fr); }
+      .stats-band { grid-template-columns: repeat(2, 1fr); } .stat-cell:last-child { grid-column: 1 / -1; }
       .prop-grid { grid-template-columns: 1fr; }
       .why-grid { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr; }
@@ -1189,10 +1189,6 @@
       <div class="stat-cell">
         <span class="stat-value">$720/sf</span>
         <span class="stat-label">Avg. Price per Sq Ft</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-value">40+</span>
-        <span class="stat-label">Nitin's Astoria Transactions</span>
       </div>
     </div>
   </div>
