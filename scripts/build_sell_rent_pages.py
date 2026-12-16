@@ -353,14 +353,14 @@ def seller_html(nb: dict) -> str:
 
 RENTAL_TIPS = {
     "low": [
-        "Most {name} rentals are 1-bed and 2-bed units in 2-fam / 3-fam houses or small apartment buildings. Tenant credit-score minimums typically 650+.",
+        "Most {name} rentals are 1-bed and 2-bed units in 2-fam / 3-fam houses or small apartment buildings.",
         "{stabilization_tip}",
         "Most landlords can't turn someone away for paying with a housing voucher. Source-of-income discrimination is illegal in NY.",
     ],
     "mid": [
         "Many landlords look for yearly income of 40 times the monthly rent. Most landlords can't turn someone away for paying with a housing voucher. Don't use the income rule to shut out voucher holders.",
-        "Most listings rent within 21 days at fair market value. Pricing 5–10% above comps adds 30+ days vacancy.",
-        "Photography matters more than for sale listings — renters scan listings 3x faster than buyers and decide on photos.",
+        "If few people call or visit in the first two weeks, check the price and the photos first.",
+        "Clear, bright photos help renters decide whether to visit.",
     ],
     "high": [
         "{fee_tip}",
@@ -376,6 +376,8 @@ RENTAL_RULES = {
     "city": {
         "fee": "It depends on the service you want. Fees are negotiable and agreed in writing before we start. In New York City, the landlord pays the agent the landlord hires. That fee can't be passed on to the tenant, and every listing has to show any fees the tenant would pay (FARE Act, in effect since June 11, 2025).",
         "intro": "State and city rules require landlords to:",
+        "permit": "",
+        "sites": "MLS + StreetEasy + Zillow",
         "records": 'Check criminal history only after making a conditional offer. Only some convictions count, and arrests never do (<a href="https://www.nyc.gov/site/cchr/media/fair-chance-housing-campaign.page" rel="noopener">city rules</a>)',
         "fee_tip": 'In New York City, the landlord pays the agent the landlord hires. The fee can\'t be passed on to the tenant (<a href="https://www.nyc.gov/site/dca/about/FAQ-Broker-Fees.page" rel="noopener">city FAQ</a>).',
         "short_stay_tip": 'In New York City, you can\'t rent out a whole home for fewer than 30 days. A shorter stay is allowed only if you live in the same apartment or home, stay there with your guests, host no more than two guests and register with the city (<a href="https://www.nyc.gov/site/specialenforcement/hosting-STRs/what-is-local-law-18.page" rel="noopener">city rules</a>).',
@@ -384,6 +386,8 @@ RENTAL_RULES = {
     "island": {
         "fee": "It depends on the service you want. Fees are negotiable and agreed in writing before we start, including who pays them.",
         "intro": "NY State requires landlords to:",
+        "sites": "MLS + Zillow + Realtor.com",
+        "permit": '  <p>Before you list, ask your town or village building department whether you need a rental permit, and whether the apartment is legal to rent. Some places require a permit. The <a href="https://www.huntingtonny.gov/rental-permits" rel="noopener">Town of Huntington</a> and the <a href="https://www.townofbabylonny.gov/FAQ.aspx?QID=795" rel="noopener">Town of Babylon</a>, for example, require one for most rented homes the owner doesn\'t live in. If you live in the home and rent out part of it, you may still need a permit.</p>\n',
         "records": 'Leave out past arrests that didn\'t lead to a conviction, and sealed records. Don\'t ask about them or act on them (<a href="https://www.nysenate.gov/legislation/laws/EXC/296" rel="noopener">state law</a>)',
         "fee_tip": "Agree on your agent's fee, and who pays it, in writing before you list.",
         "short_stay_tip": "Furnished and short-term rentals take more work. Check your town's or village's rental rules first.",
@@ -424,7 +428,7 @@ def rental_html(nb: dict) -> str:
         f"<strong>How do I rent out my apartment in {name}?</strong> "
         f"Rents in {place} vary by block, size and condition, so start with recent rentals near your home. "
         f"Most well-presented units lease within 14–21 days. The process: pricing against comparable rentals "
-        f"in the same ZIP, professional photos, MLS + StreetEasy + Zillow exposure, tenant screening (credit, income, references), "
+        f"in the same ZIP, professional photos, {rules['sites']} exposure, tenant screening (credit, income, references), "
         f"and lease execution. Nitin Gadura at Gadura Real Estate, LLC handles {name} rentals end-to-end with "
         f"multilingual tenant screening — call <a href=\"tel:+19177050132\">(917) 705-0132</a>."
     )
@@ -453,7 +457,7 @@ def rental_html(nb: dict) -> str:
         ),
         (
             f"What tenant screening should I do in {name}?",
-            "Standard NY tenant screening: credit check (650+ score typical), proof of a job or other lawful income (40x monthly rent annually is typical), "
+            "Standard NY tenant screening: credit check, proof of a job or other lawful income (40x monthly rent annually is typical), "
             "2 prior landlord references, and ID verification. "
             "Source-of-income discrimination is illegal in NY — Section 8 / CityFHEPS / SSDI must be accepted equally."
             " If an applicant has a housing voucher, don't use an income minimum or a credit-score cutoff, and don't require a co-signer. If the voucher covers the full rent, don't turn them down over credit at all."
@@ -573,14 +577,13 @@ def rental_html(nb: dict) -> str:
   <div class="facts">
     <div class="fact"><div class="label">Borough / County</div><div class="value">{borough}</div></div>
     <div class="fact"><div class="label">Typical Days to Lease</div><div class="value">14–21</div></div>
-    <div class="fact"><div class="label">Median Sale Price</div><div class="value">{fmt_price(median)}</div></div>
   </div>
   {zips_block}
 </section>
 
 <section>
   <h2>{name} Rental Pricing Strategy</h2>
-  <p>The 14-day rule: well-priced rentals get applications within 2 weeks. Listings priced 5–10% above market sit 30+ days, costing the equivalent of 1–2 months of vacancy by the time they finally lease.</p>
+  <p>Start close to what similar homes nearby have rented for recently. An overpriced listing can sit empty, and each empty month costs you a month of rent.</p>
   <p>For a 2-bedroom in {name}, comparable rentals in your specific ZIP and building tier give the cleanest pricing signal. We pull rent comps for every {name} listing engagement.</p>
 </section>
 
@@ -603,7 +606,7 @@ def rental_html(nb: dict) -> str:
     <li>Charge no more than the actual cost of credit and background checks, up to $20 per applicant</li>
     <li>Follow the NY Tenant Protection Act, such as the one-month cap on security deposits, and rent stabilization rules where they apply</li>
   </ul>
-  <p>Rules checked December 15, 2026. This is general information, not legal advice, and some homes are exempt.</p>
+{rules["permit"]}  <p>Rules checked December 15, 2026. This is general information, not legal advice, and some homes are exempt.</p>
   <p>We handle {name} tenant screening, including credit, proof of income and 2 prior-landlord references.</p>
 </section>
 
