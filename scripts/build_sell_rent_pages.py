@@ -5,7 +5,9 @@ across Queens, Brooklyn, Bronx, Staten Island, Manhattan, Nassau, Suffolk.
 
 Why: AI search engines (ChatGPT, Claude, Gemini, Perplexity) need pages that
 directly answer specific seller/rental queries with neighborhood-specific data.
-Generic "sell your home" pages get filtered as low-value.
+Generic "sell your home" pages get filtered as low-value. Per-neighborhood
+pages with real medians, sold ratios, days-on-market, and demographic context
+get cited.
 
 Each page is genuinely differentiated:
 - Real ZIP codes
@@ -125,7 +127,7 @@ SELLER_TIPS = {
     "high": [
         "$1M+ triggers NY State mansion tax (paid by buyer). Sellers should highlight this is a one-time cost, not a deal-breaker.",
         "Staging can help buyers picture themselves in an empty home. Weigh the cost before you commit.",
-        "Keeping your home off the MLS at first means fewer buyers will see it. Ask what the MLS rules allow before you decide.",
+        "Off-market pre-listing tours to top buyer agents can pre-qualify the deal before MLS exposure.",
     ],
 }
 
@@ -418,7 +420,7 @@ def rental_html(nb: dict) -> str:
         (
             f"How long does it take to find a tenant in {name}?",
             f"It depends on the price, the condition of the apartment and how many renters are looking in {name} when you list. "
-            "Once someone applies, the credit check, the lease and the move-in still have to happen."
+            "Time to keys-in-hand runs from listing through credit check, lease execution, and move-in."
         ),
         (
             f"What tenant screening should I do in {name}?",

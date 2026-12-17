@@ -73,7 +73,7 @@ GUIDES = [
             ("How much can I charge for a security deposit in NY?",
              "Capped at 1 month's rent (NY State Tenant Protection Act 2019). Must be returned within 14 days of move-out with itemized written deduction list."),
             ("How long does it take to rent an apartment in NY?",
-             "It depends on the price, the condition of the apartment and how many renters are looking in the area when you list. Once someone applies, the credit check, the lease and the move-in still have to happen."),
+             "It depends on the price, the condition of the apartment and how many renters are looking in the area when you list. Time to keys-in-hand runs from listing through credit check, lease execution, and move-in."),
             ("Who pays the broker fee in NYC?",
              "As of 2024 NYC law, the party who hired the broker pays. Landlord-side brokers cannot bill tenants for the rental commission. Tenant-side brokers (renter-hired) can charge tenants."),
         ],
