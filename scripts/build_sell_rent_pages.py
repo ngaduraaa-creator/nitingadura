@@ -368,7 +368,7 @@ RENTAL_TIPS = {
         "Clear, bright photos help renters decide whether to visit.",
     ],
     "high": [
-        "Upper-tier {name} rentals serve high-net-worth tenants.",
+        "Upper-tier {name} rentals serve high-net-worth tenants. Typical broker fee: 1 month's rent (paid by tenant or split).",
         "A furnished rental takes more work: you look after the furniture and usually have more move-ins and move-outs.",
         "Background + credit + employment verification is standard. Co-signers required for tenants with insufficient income history.",
     ],
@@ -411,7 +411,9 @@ def rental_html(nb: dict) -> str:
         ),
         (
             f"What does it cost to list my {name} apartment for rent?",
-            "It depends on the service you want. Fees are negotiable and agreed in writing before we start."
+            "Listing-only flat-fee services run $200–$500 (you handle showings + screening). "
+            "Full-service representation typically charges 1 month's rent (paid by tenant per NY's 2024 broker-fee rules) or 1 month's rent paid by landlord. "
+            "We offer both for {name} landlords."
         ),
         (
             f"How long does it take to find a tenant in {name}?",
