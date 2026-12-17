@@ -117,7 +117,7 @@ SELLER_TIPS = {
     "low": [
         "Use professional photos. They are the first thing buyers see.",
         "A pre-listing inspection can show problems early, while you still have time to fix them or price for them. Ask your attorney first, because you may have to tell the buyer what it finds.",
-        "Buyers will ask how old the roof, heating and hot water are. Have the dates ready.",
+        "Most buyers in this range are first-timers. Buyers will ask how old the roof, heating and hot water are. Have the dates ready.",
     ],
     "mid": [
         "A pre-listing inspection can show problems early, while you still have time to fix them or price for them. Ask your attorney first, because you may have to tell the buyer what it finds.",
@@ -127,7 +127,7 @@ SELLER_TIPS = {
     "high": [
         "$1M+ triggers NY State mansion tax (paid by buyer). Sellers should highlight this is a one-time cost, not a deal-breaker.",
         "Staging can help buyers picture themselves in an empty home. Weigh the cost before you commit.",
-        "Off-market pre-listing tours to top buyer agents can pre-qualify the deal before MLS exposure.",
+        "Keeping your home off the MLS at first means fewer buyers will see it. Ask what the MLS rules allow before you decide.",
     ],
 }
 
