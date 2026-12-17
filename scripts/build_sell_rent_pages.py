@@ -130,14 +130,14 @@ SELLER_TIPS = {
         "Most buyers in this range are first-timers. Disclose every system age (roof, HVAC, hot water) upfront.",
     ],
     "mid": [
-        "A pre-listing inspection can show problems early, while you still have time to fix them or price for them.",
+        "A pre-listing inspection can show problems early, while you still have time to fix them or price for them. Ask your attorney first, because you may have to tell the buyer what it finds.",
         "Use professional photos. They are the first thing buyers see.",
         "List Thursday morning for max weekend showing volume. First open house weekend = 60% of total foot traffic.",
     ],
     "high": [
         "$1M+ triggers NY State mansion tax (paid by buyer). Sellers should highlight this is a one-time cost, not a deal-breaker.",
         "Staging can help buyers picture themselves in an empty home. Weigh the cost before you commit.",
-        "Off-market pre-listing tours to top buyer agents can pre-qualify the deal before MLS exposure.",
+        "Keeping your home off the MLS at first means fewer buyers will see it. Ask what the MLS rules allow before you decide.",
     ],
 }
 
@@ -186,7 +186,7 @@ def seller_html(nb: dict) -> str:
             "The total depends on the location, sale price, property type, title circumstances, financing and the services you agree on. "
             "Sellers usually pay the broker commission (negotiable, and set by your listing agreement), "
             f"New York State transfer tax ({STATE_TRANSFER_TAX[nb['is_li']]}), {CITY_TAX_IN_WORDS[nb['is_li']]}an attorney, "
-            "the cost of fixing any title problem, and any co-op flip tax. Use the closing-costs calculator at /calculators/closing-costs.html to add up your own numbers."
+            "the cost of fixing any title problem, and any co-op flip tax. Use our closing costs calculator to add up your own numbers."
         ),
         (
             f"Can I sell my {name} home without a real estate agent?",
@@ -197,7 +197,7 @@ def seller_html(nb: dict) -> str:
     ]
     faq_html = "\n".join(
         f'<div class="faq-item"><div class="q">{q}</div><p>{a}</p></div>' for q, a in faqs
-    )
+    ).replace("Use our closing costs calculator", 'Use our <a href="/calculators/closing-costs.html">closing costs calculator</a>')
 
     canonical = f"https://nitingadura.com/sell/{slug}.html"
     title = f"Sell Your {name} Home — 2026 Pricing, Timeline, Process | Nitin Gadura"
@@ -385,7 +385,7 @@ RENTAL_TIPS = {
     ],
     "high": [
         "Upper-tier {name} rentals serve high-net-worth tenants.",
-        "Furnished rentals add management overhead.",
+        "A furnished rental takes more work: you look after the furniture and usually have more move-ins and move-outs.",
         "Background + credit + employment verification is standard. Co-signers required for tenants with insufficient income history.",
     ],
 }

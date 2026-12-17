@@ -31,7 +31,7 @@ GUIDES = [
         "steps": [
             ("Get a CMA (Comparative Market Analysis)", "Pull recent sold comps within 0.25 mi over the last 90 days, adjusted for sqft, lot size, and condition. Free CMA on request.", "PT45M", 0),
             ("Pick listing strategy", "Decide how much help you want with pricing, marketing, showings and negotiating. Broker commission is negotiable and set by your listing agreement, so get the services and the fee in writing before you sign.", "PT30M", 0),
-            ("Pre-listing inspection", "Optional. It can help you find problems before a buyer does. Ask for the price before you book.", "PT2H", 0),
+            ("Pre-listing inspection", "Optional. It can help you find problems before a buyer does. Ask your attorney first, because you may have to tell the buyer what it finds. Ask for the price before you book.", "PT2H", 0),
             ("Professional photography + staging", "Use professional photos. They are the first thing buyers see. Staging is optional. Ask for a written price before you agree to either one.", "PT3H", 0),
             ("Write listing copy + price", "List Thursday morning for max weekend showing volume. Price within 2% of recent sold comps for first-14-day momentum.", "PT2H", 0),
             ("MLS + syndication exposure", "OneKey® MLS placement → auto-syndicates to Zillow, Realtor.com, Homes.com. Add StreetEasy for NYC listings.", "PT1H", 0),
@@ -56,12 +56,11 @@ GUIDES = [
         "title": "How to Rent Out an Apartment in NY in 2026 — Landlord Process | Nitin Gadura",
         "intent": "First-time and small landlords learning the NY rental process",
         "intro": "Renting out an apartment in NY in 2026 has changed dramatically since the 2019 Housing Stability and Tenant Protection Act and the 2024 NYC broker-fee rules. Here's the legal-compliant 8-step process.",
-        "total_time": "P30D",
         "tool_needed": "NY-licensed broker (recommended), tenant screening service, lease forms",
         "steps": [
             ("Verify rent stabilization status", "Check at NYC Rent Guidelines Board or HCR registry. Pre-1974 buildings with 6+ units are typically stabilized. Stabilized units have annual increase caps.", "PT1H", 0),
-            ("Set rent based on comps", "Pull comparable rentals in same ZIP, building tier, and bedroom count. Pricing 5–10% above market adds 30+ days vacancy.", "PT45M", 0),
-            ("Photography + listing prep", "Professional photos (or high-quality phone shots in good light). Renters scan listings 3x faster than buyers — visuals matter most.", "PT2H", 200),
+            ("Set rent based on comps", "Pull comparable rentals in same ZIP, building tier, and bedroom count. An overpriced listing can sit empty, and each empty month costs you a month of rent.", "PT45M", 0),
+            ("Photography + listing prep", "Professional photos (or high-quality phone shots in good light). Clear, bright photos help renters decide whether to visit.", "PT2H", 200),
             ("List on MLS + StreetEasy + Zillow", "Cross-post for max exposure. NYC: StreetEasy is dominant. LI: Zillow + Realtor.com.", "PT1H", 0),
             ("Tenant screening (NY-compliant)", "Credit (650+ typical), employment + income verification (40x rent), 2 prior-landlord refs, ID. Application fee capped at $20 per applicant.", "PT3D", 50),
             ("Apply equally — source-of-income protection", "Section 8, CityFHEPS, SSDI, child support must be considered equally. Refusing voucher tenants is illegal in NY State + NYC.", "ongoing", 0),
@@ -118,7 +117,7 @@ GUIDES = [
         "steps": [
             ("Lock pre-approval BEFORE making offer", "Strong pre-approval letter (lender + amount + credit-pull date) signals seriousness. Verbal pre-qualifications are worthless in multi-offer.", "PT2D", 0),
             ("Read the listing agent's pricing strategy", "Has it been on market 30+ days? Price reduction yet? Comparable closings? These signal seller flexibility.", "PT1H", 0),
-            ("Use contingencies as negotiation chips", "Giving up a right to cancel can make your offer stronger, but you take on the risk. In Queens and on Long Island you can usually have the home inspected before you sign, so do that first. Have your attorney review the contract before you sign it. Once both sides have signed, it is usually binding.", "PT1H", 0),
+            ("Know what each contingency protects before you give one up", "Giving up a right to cancel can make your offer stronger, but you take on the risk. In Queens and on Long Island you can usually have the home inspected before you sign, so do that first. Have your attorney review the contract before you sign it. Once both sides have signed, it is usually binding.", "PT1H", 0),
             ("Earnest money level", "NY standard: 10% earnest money (much higher than national 1–3%). Higher earnest = stronger offer signal. Held in attorney's escrow.", "PT30M", 0),
             ("Closing timeline flexibility", "Sellers value certainty. If your attorney and your lender say a faster closing is realistic, offering it can make your offer stronger.", "PT30M", 0),
             ("Inspection findings — repair credits, not redo demands", "Most NY homes are 50–100+ years old. Asking for cosmetic redos kills deals. Asking for a credit at closing can keep a deal alive. Ask your lender how large a credit it allows.", "PT2H", 0),
