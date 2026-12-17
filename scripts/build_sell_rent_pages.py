@@ -5,13 +5,12 @@ across Queens, Brooklyn, Bronx, Staten Island, Manhattan, Nassau, Suffolk.
 
 Why: AI search engines (ChatGPT, Claude, Gemini, Perplexity) need pages that
 directly answer specific seller/rental queries with neighborhood-specific data.
-Generic "sell your home" pages get filtered as low-value. Per-neighborhood
-pages with real medians, sold ratios, days-on-market, and demographic context
-get cited.
+Generic "sell your home" pages get filtered as low-value.
 
 Each page is genuinely differentiated:
-- Real median sale price + estimated rent (median × 0.42% / month)
 - Real ZIP codes
+- No prices or rents: the prices in data/nyc-locations.json are rough tiers, not sales data.
+  They only pick which tips a page shows and must never be printed.
 - Different commentary based on price tier (low/mid/high)
 - Different FAQ rotations
 - Hand-tuned answer-first paragraph keyed to neighborhood character
@@ -85,17 +84,6 @@ def load_data() -> dict:
     return flat
 
 
-def fmt_price(n: int) -> str:
-    if n >= 1_000_000:
-        return f"${n/1_000_000:.2f}M"
-    return f"${n//1000}K"
-
-
-def estimate_rent(median_sale_price: int) -> int:
-    """Estimate median rent based on sale price (NY metro: ~0.42%/mo of sale price)."""
-    return int(median_sale_price * 0.0042 / 100) * 100
-
-
 def price_tier(median: int) -> str:
     if median < 600_000:
         return "low"
@@ -125,14 +113,14 @@ CITY_TAX_IN_WORDS = {
 
 SELLER_TIPS = {
     "low": [
-        "First 14 days on market drive 80% of qualified offers — list within 1% of recent sold comps to trigger multiple-offer dynamics.",
-        "FHA-friendly homes sell faster in this price tier — clean inspection findings BEFORE listing to keep deals on the rails.",
-        "Most buyers in this range are first-timers. Disclose every system age (roof, HVAC, hot water) upfront.",
+        "Use professional photos. They are the first thing buyers see.",
+        "A pre-listing inspection can show problems early, while you still have time to fix them or price for them. Ask your attorney first, because you may have to tell the buyer what it finds.",
+        "Buyers will ask how old the roof, heating and hot water are. Have the dates ready.",
     ],
     "mid": [
         "A pre-listing inspection can show problems early, while you still have time to fix them or price for them. Ask your attorney first, because you may have to tell the buyer what it finds.",
         "Use professional photos. They are the first thing buyers see.",
-        "List Thursday morning for max weekend showing volume. First open house weekend = 60% of total foot traffic.",
+        "Listing on a Thursday gives buyers time to plan a weekend visit. Plan your first open house for that weekend.",
     ],
     "high": [
         "$1M+ triggers NY State mansion tax (paid by buyer). Sellers should highlight this is a one-time cost, not a deal-breaker.",
@@ -154,7 +142,6 @@ def seller_html(nb: dict) -> str:
 
     answer_first = (
         f"<strong>How do I sell my {name} home in 2026?</strong> "
-        f"Median sale price in {name} ({borough}) is approximately {fmt_price(median)}. "
         f"Three things drive the final number: pricing within 2% of recent sold comps, "
         f"professional photography, and exposure across MLS + Zillow + Realtor.com + community channels. "
         f"Nitin Gadura at Gadura Real Estate, LLC offers competitive, negotiable fees for {name} sellers, "
@@ -171,9 +158,8 @@ def seller_html(nb: dict) -> str:
     faqs = [
         (
             f"What is the average sale price in {name}?",
-            f"As of 2026, the median sale price in {name} ({borough}) is approximately {fmt_price(median)}. "
-            f"Specific pricing depends on property type (single-family, multi-family, condo, co-op), "
-            f"square footage, lot size, and condition. Request a free Comparative Market Analysis for your specific home."
+            f"Prices in {name} depend on the property type (single-family, multi-family, condo, co-op), "
+            f"square footage, lot size, and condition, so one average can mislead you. Request a free Comparative Market Analysis for your specific home."
         ),
         (
             f"How long does it take to sell a home in {name}?",
@@ -202,7 +188,7 @@ def seller_html(nb: dict) -> str:
     canonical = f"https://nitingadura.com/sell/{slug}.html"
     title = f"Sell Your {name} Home — 2026 Pricing, Timeline, Process | Nitin Gadura"
     meta_desc = (
-        f"Sell your home in {name}, {borough}. Median {fmt_price(median)}. "
+        f"Sell your home in {name}, {borough}. "
         f"Competitive, negotiable fees. Multilingual. Call (917) 705-0132."
     )[:155]
 
@@ -306,11 +292,9 @@ def seller_html(nb: dict) -> str:
 <article>
 
 <section>
-  <h2>{name} Market Snapshot</h2>
+  <h2>{name} at a Glance</h2>
   <div class="facts">
-    <div class="fact"><div class="label">Median Sale Price</div><div class="value">{fmt_price(median)}</div></div>
     <div class="fact"><div class="label">Borough / County</div><div class="value">{borough}</div></div>
-    <div class="fact"><div class="label">Sold-to-List Ratio</div><div class="value">98–102%</div></div>
   </div>
   {zips_block}
   
@@ -318,12 +302,12 @@ def seller_html(nb: dict) -> str:
 
 <section>
   <h2>Pricing Strategy for {name}</h2>
-  <p>The first 14 days on market are when 80%+ of qualified offers come in. Listing within 2% of recent sold comps (not active listings — sold) sets up multiple-offer activity. Overpricing then reducing typically costs 3–5% in final sale value.</p>
-  <p>For homes in the {fmt_price(median)} range, the cleanest pricing strategy is to anchor against the most recent 3 closed sales within 0.25 mi, adjusted for sqft, lot size, and condition. We pull these comps for every {name} CMA we run.</p>
+  <p>Price close to what similar homes nearby sold for recently. Use closed sales, not the asking prices of homes still for sale. A home that is priced too high can sit longer.</p>
+  <p>A clean way to set the price is to start from the 3 most recent closed sales within 0.25 mi, adjusted for square footage, lot size and condition. We pull these sales for every {name} CMA we run.</p>
 </section>
 
 <section>
-  <h2>3 Things That Move Final Sale Price</h2>
+  <h2>3 Things to Know Before You Sell</h2>
   <ul>
 {tips_html}
   </ul>
@@ -360,7 +344,7 @@ def seller_html(nb: dict) -> str:
 <footer>
   <div class="container">
     <p><strong>Gadura Real Estate, LLC</strong> · 106-09 101st Ave, Ozone Park, NY 11416 · NYS Real Estate Principal Office #109926909 · © 2026</p>
-    <p>Median price estimates from public sales data. For an authoritative valuation, request a CMA.</p>
+    <p>For a price range based on recent nearby sales, request a free CMA. It isn't an appraisal.</p>
   </div>
 </footer>
 </body>
@@ -396,7 +380,7 @@ def rental_html(nb: dict) -> str:
     slug = nb["slug"]
     borough = nb["borough"]
     median = nb.get("median", 720000)
-    rent_est = estimate_rent(median)
+    place = name if name.endswith(f"({borough})") else f"{name} ({borough})"
     zips = nb.get("zips", [])
     tier = price_tier(median)
     tips_template = RENTAL_TIPS[tier]
@@ -405,7 +389,7 @@ def rental_html(nb: dict) -> str:
 
     answer_first = (
         f"<strong>How do I rent out my apartment in {name}?</strong> "
-        f"Median rental price in {name} ({borough}) is approximately ${rent_est:,}/month for a 2-bedroom. "
+        f"Rents in {place} vary by block, size and condition, so start with recent rentals near your home. "
         f"The process: pricing against comparable rentals "
         f"in the same ZIP, professional photos, MLS + StreetEasy + Zillow exposure, tenant screening (credit, income, references), "
         f"and lease execution. Nitin Gadura at Gadura Real Estate, LLC handles {name} rentals end-to-end with "
@@ -421,9 +405,9 @@ def rental_html(nb: dict) -> str:
     faqs = [
         (
             f"What is the average rent in {name}?",
-            f"Median 2-bedroom rent in {name} is approximately ${rent_est:,}/month based on 2026 market data. "
-            f"1-bedrooms typically run 70–80% of that figure; 3-bedrooms run 130–150%. "
-            f"Specific rent depends on building amenities, condition, and floor."
+            f"Rents in {name} vary by block, size, condition and floor, so one average can mislead you. "
+            f"Before you set a price, look at recent rentals of the same size near your home. "
+            f"We can pull them for you."
         ),
         (
             f"What does it cost to list my {name} apartment for rent?",
@@ -448,7 +432,7 @@ def rental_html(nb: dict) -> str:
     canonical = f"https://nitingadura.com/rent/{slug}.html"
     title = f"Rent Out Your {name} Apartment — 2026 Process, Pricing | Nitin Gadura"
     meta_desc = (
-        f"Rent out your {name}, {borough} apartment. Median ~${rent_est:,}/mo. "
+        f"Rent out your {name}, {borough} apartment. Priced from recent nearby rentals. "
         f"Full-service tenant screening. Multilingual. (917) 705-0132."
     )[:155]
 
@@ -551,11 +535,9 @@ def rental_html(nb: dict) -> str:
 <article>
 
 <section>
-  <h2>{name} Rental Market Snapshot</h2>
+  <h2>{name} at a Glance</h2>
   <div class="facts">
-    <div class="fact"><div class="label">Median 2BR Rent</div><div class="value">${rent_est:,}/mo</div></div>
     <div class="fact"><div class="label">Borough / County</div><div class="value">{borough}</div></div>
-    <div class="fact"><div class="label">Median Sale Price</div><div class="value">{fmt_price(median)}</div></div>
   </div>
   {zips_block}
 </section>
@@ -563,7 +545,7 @@ def rental_html(nb: dict) -> str:
 <section>
   <h2>{name} Rental Pricing Strategy</h2>
   <p>Start close to what similar homes nearby have rented for recently. An overpriced listing can sit empty, and each empty month costs you a month of rent.</p>
-  <p>For a 2-bedroom in {name} at the ${rent_est:,}/mo range, comparable rentals in your specific ZIP and building tier give the cleanest pricing signal. We pull rent comps for every {name} listing engagement.</p>
+  <p>For a 2-bedroom in {name}, comparable rentals in your specific ZIP and building tier give the cleanest pricing signal. We pull rent comps for every {name} listing engagement.</p>
 </section>
 
 <section>
@@ -603,7 +585,7 @@ def rental_html(nb: dict) -> str:
 <footer>
   <div class="container">
     <p><strong>Gadura Real Estate, LLC</strong> · 106-09 101st Ave, Ozone Park, NY 11416 · NYS Real Estate Principal Office #109926909 · © 2026</p>
-    <p>Rent estimates derived from sale-price ratios. For property-specific rent comps, request a free analysis.</p>
+    <p>For recent rentals near your property, request a free analysis.</p>
   </div>
 </footer>
 </body>
