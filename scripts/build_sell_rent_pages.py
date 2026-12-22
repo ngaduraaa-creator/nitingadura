@@ -100,7 +100,7 @@ def price_tier(median: int) -> str:
 
 NYC_TRANSFER_TAX = {
     False: '<li>New York City transfer tax: 1% of the price at $500,000 or less, or 1.425% above that, for one- to three-family homes, condos and co-ops</li>',
-    True: '<li>New York City transfer tax: none here. The city charges it only on homes inside New York City.</li>',
+    True: '<li>New York City transfer tax: none here. The city charges it only on property inside New York City.</li>',
 }
 
 # What sellers pay in taxes, in words, for the question about costs. The key is nb["is_li"].
