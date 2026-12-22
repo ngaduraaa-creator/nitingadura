@@ -105,7 +105,7 @@ NYC_TRANSFER_TAX = {
 
 # What sellers pay in taxes, in words, for the question about costs. The key is nb["is_li"].
 STATE_TRANSFER_TAX = {
-    False: "0.4% of the sale price, or 0.65% on New York City homes of $3 million or more",
+    False: "0.4% of the sale price, or 0.65% on a New York City one- to three-family home, condo or co-op of $3 million or more, or on other New York City property, including a four-family house, of $2 million or more",
     True: "0.4% of the sale price",
 }
 CITY_TAX_IN_WORDS = {
@@ -366,7 +366,7 @@ RENTAL_TIPS = {
     ],
     "mid": [
         "Mid-tier {name} rentals attract dual-income professional tenants. Standard requirement: 40x rent/year combined income.",
-        "If few people call or visit in the first two weeks, check the price and the photos first.",
+        "If few people call or visit, check the price and the photos first.",
         "Clear, bright photos help renters decide whether to visit.",
     ],
     "high": [
@@ -549,7 +549,7 @@ def rental_html(nb: dict) -> str:
 <section>
   <h2>{name} Rental Pricing Strategy</h2>
   <p>Start close to what similar homes nearby have rented for recently. An overpriced listing can sit empty, and each empty month costs you a month of rent.</p>
-  <p>For a 2-bedroom in {name}, comparable rentals in your specific ZIP and building tier give the cleanest pricing signal. We pull rent comps for every {name} listing engagement.</p>
+  <p>Comparable rentals in your ZIP code and building type give the clearest pricing signal. We review recent rents for similar homes nearby.</p>
 </section>
 
 <section>
