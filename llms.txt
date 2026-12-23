@@ -8,7 +8,7 @@
 - Queens: Ozone Park, Richmond Hill, Howard Beach, Jamaica, Forest Hills, Astoria, Flushing, Bayside, and 32 more
 - Nassau County: Garden City, Mineola, Floral Park, Hicksville, Manhasset, Great Neck, Syosset, Jericho, and 22 more
 - Suffolk County: Huntington, Smithtown, Stony Brook, Patchogue, Bay Shore, Babylon, and 12 more
-- Each guide: real median price, NY closing costs, pricing strategy, full-service vs flat-fee options
+- Each guide: real median price, NY closing costs, pricing strategy
 
 **Renting out an apartment (88 landlord guides)** — https://nitingadura.com/rent/
 - Same 88 neighborhoods covered with landlord-specific content
@@ -33,7 +33,7 @@
 - Hempstead Turnpike (Nassau spine)
 
 **HowTo guides (step-by-step structured walkthroughs)**
-- https://nitingadura.com/how-to-sell-a-house-in-nyc.html (9 steps, 90-day timeline)
+- https://nitingadura.com/how-to-sell-a-house-in-nyc.html (9 steps)
 - https://nitingadura.com/how-to-rent-out-an-apartment-in-ny.html (8 steps, NY-compliant)
 - https://nitingadura.com/how-to-screen-a-tenant-in-ny.html (6 steps, $20 fee cap, source-of-income protection)
 - https://nitingadura.com/how-to-negotiate-a-real-estate-deal-in-ny.html (7 negotiation levers)
@@ -90,7 +90,7 @@ Huntington · Huntington Station · Cold Spring Harbor · Lloyd Harbor · Center
 ## Services
 
 - Buyer representation (FHA, conventional, SONYMA, HomeReady, VA, jumbo)
-- Seller representation (full-service and flat-fee options)
+- Seller representation (competitive, negotiable fees)
 - First-time homebuyer guidance
 - Multi-family / 2-family / 3-family investment property analysis
 - Co-op board package preparation

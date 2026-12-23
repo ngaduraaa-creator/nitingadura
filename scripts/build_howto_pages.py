@@ -12,6 +12,7 @@ Each page has:
 from __future__ import annotations
 import datetime as dt
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -24,29 +25,29 @@ GUIDES = [
         "h1": "How to Sell a House in NYC — 9-Step 2026 Guide",
         "title": "How to Sell a House in NYC in 2026 — Step-by-Step Process | Nitin Gadura",
         "intent": "Sellers researching the NYC home-sale process",
-        "intro": "Selling a house in NYC follows a different path than most US markets. NY uses attorneys (not title companies), the closing process runs 60–90 days, and seller-side closing costs run 8–10% of sale price. Here's the exact 9-step process.",
-        "total_time": "P90D",
+        "intro": "Selling a house in NYC takes nine steps. Attorneys usually handle the contract and the closing. The timing and the costs depend on your home, the buyer's financing, the title and the services you agree on.",
+        "meta": "How to sell a house in NYC in nine steps. Attorneys usually handle the contract and the closing. The timing and the costs depend on your home and your sale.",
         "tool_needed": "NYS-licensed real estate broker, NY attorney, professional photographer",
         "steps": [
-            ("Get a CMA (Comparative Market Analysis)", "Pull recent sold comps within 0.25 mi over the last 90 days, adjusted for sqft, lot size, and condition. Free CMA on request.", "PT45M", 0),
-            ("Pick listing strategy", "Full-service (4–6% commission) vs flat-fee MLS-only ($500–$3,500 one-time). Math: full-service usually nets 5–10% higher final sale price.", "PT30M", 0),
-            ("Pre-listing inspection", "Optional but recommended on $700K+ homes. Costs $500–$1,000. Saves $5K–$15K in negotiated reductions later.", "PT2H", 750),
-            ("Professional photography + staging", "Pro photos: $300–$800. Staging: $1,500–$5,000 if vacant. Mandatory above $800K.", "PT3H", 2500),
+            ("Get a CMA (Comparative Market Analysis)", "We review relevant recent comparable sales, considering location, property type, size, condition and other market factors. The selection of comparable properties depends on the available evidence and the property being evaluated. Free CMA on request.", "PT45M", 0),
+            ("Pick listing strategy", "Decide how much help you want with pricing, marketing, showings and negotiating. Broker commission is negotiable and set by your listing agreement, so get the services and the fee in writing before you sign.", "PT30M", 0),
+            ("Pre-listing inspection", "Optional. It can help you find problems before a buyer does. Ask your attorney first, because you may have to tell the buyer what it finds. Ask for the price before you book.", "PT2H", 0),
+            ("Professional photography + staging", "Use professional photos. They are the first thing buyers see. Staging is optional. Ask for a written price before you agree to either one.", "PT3H", 0),
             ("Write listing copy + price", "List Thursday morning for max weekend showing volume. Price within 2% of recent sold comps for first-14-day momentum.", "PT2H", 0),
             ("MLS + syndication exposure", "OneKey® MLS placement → auto-syndicates to Zillow, Realtor.com, Homes.com. Add StreetEasy for NYC listings.", "PT1H", 0),
-            ("Showings + open house", "First-weekend open house drives 60% of total foot traffic. Pre-screen attendees by mortgage pre-approval.", "P14D", 0),
-            ("Offer review + acceptance", "NY uses contracts of sale (not purchase agreements). Buyer's attorney negotiates riders before signature.", "PT1W", 0),
-            ("Attorney coordination + closing", "60–90 days from contract to close. Attorney handles title cure, payoffs, escrows. Wire instructions disclosed in writing only.", "P75D", 2500),
+            ("Showings + open house", "Plan an open house for the first weekend. Pre-screen attendees by mortgage pre-approval.", "", 0),
+            ("Offer review + acceptance", "Your attorney usually prepares the contract of sale, and the buyer's attorney negotiates it before anyone signs. If you are selling a one- to four-family home, give the buyer your completed Property Condition Disclosure Statement before the buyer signs, unless your sale is exempt. Don't sign any paper from a buyer until your attorney has read it.", "", 0),
+            ("Attorney coordination + closing", "Closing timelines vary depending on financing, inspections, title clearance, attorney review and any applicable building approvals. Your attorney and lender can help establish a realistic timeline for your transaction. Your attorney handles title cure, payoffs and escrow. Before you send or receive a wire, call your attorney at a number you already know and confirm the instructions.", "", 0),
         ],
         "faqs": [
             ("How long does it take to sell a house in NYC?",
-             "Typically 60–90 days from listing date to closing. Pricing within 2% of comps + 14-day market exposure + 30–45 days under contract + 14 days closing prep. Outliers above and below."),
+             "It depends on the price, the home's condition and the time of year. Closing timelines vary depending on financing, inspections, title clearance, attorney review and any applicable building approvals. Your attorney and lender can help establish a realistic timeline for your transaction."),
             ("What are typical NYC seller closing costs?",
-             "8–10% of sale price including: real estate commission (negotiable), NY State transfer tax (0.4%), NYC RPTT (1–1.425%), seller attorney ($1,500–$3,500), title cure costs, and any co-op flip tax."),
+             "The total depends on the location, sale price, property type, title circumstances, financing and the services you agree on. Sellers usually pay the broker commission (negotiable, and set by your listing agreement), New York State transfer tax (0.4% of the sale price, or 0.65% on a New York City one- to three-family home, condo or co-op of $3 million or more, or on other New York City property, including a four-family house, of $2 million or more), New York City transfer tax (1% at $500,000 or less, or 1.425% above that, for one- to three-family homes, condos and co-ops), an attorney and other fees. Title problems or a co-op flip tax add to it. Ask each company for its fee in writing."),
             ("Do I need an attorney to sell a home in NY?",
-             "Yes. NY is an attorney-driven state — every residential transaction requires the seller to have an attorney to negotiate the contract rider, manage closing, and handle the deed transfer."),
+             "New York law doesn't require it, but it is standard practice, and you should have your own. In NYC the seller's attorney usually prepares the contract, negotiates it with the buyer's attorney, manages the closing, and handles the deed transfer."),
             ("Can I sell my NYC home FSBO without a broker?",
-             "Legal but typically nets 12–18% LESS than agent-listed sales after pricing errors, missing buyer-broker exposure, and weaker negotiation. Flat-fee MLS ($500–$3,500) is a middle option."),
+             "Yes. Selling on your own is legal. You handle the pricing, marketing, showings and negotiating yourself. To put your home on the MLS you need a participating broker, and some brokers offer listing-only service. Compare the work, the costs and the help you would get each way before you decide."),
         ],
     },
     {
@@ -55,12 +56,11 @@ GUIDES = [
         "title": "How to Rent Out an Apartment in NY in 2026 — Landlord Process | Nitin Gadura",
         "intent": "First-time and small landlords learning the NY rental process",
         "intro": "Renting out an apartment in NY in 2026 has changed dramatically since the 2019 Housing Stability and Tenant Protection Act and the 2024 NYC broker-fee rules. Here's the legal-compliant 8-step process.",
-        "total_time": "P30D",
         "tool_needed": "NY-licensed broker (recommended), tenant screening service, lease forms",
         "steps": [
             ("Verify rent stabilization status", "Check at NYC Rent Guidelines Board or HCR registry. Pre-1974 buildings with 6+ units are typically stabilized. Stabilized units have annual increase caps.", "PT1H", 0),
-            ("Set rent based on comps", "Pull comparable rentals in same ZIP, building tier, and bedroom count. Pricing 5–10% above market adds 30+ days vacancy.", "PT45M", 0),
-            ("Photography + listing prep", "Professional photos (or high-quality phone shots in good light). Renters scan listings 3x faster than buyers — visuals matter most.", "PT2H", 200),
+            ("Set rent based on comps", "Pull comparable rentals in same ZIP, building tier, and bedroom count. An overpriced listing can sit empty, and each empty month costs you a month of rent.", "PT45M", 0),
+            ("Photography + listing prep", "Professional photos (or high-quality phone shots in good light). Clear, bright photos help renters decide whether to visit.", "PT2H", 200),
             ("List on MLS + StreetEasy + Zillow", "Cross-post for max exposure. NYC: StreetEasy is dominant. LI: Zillow + Realtor.com.", "PT1H", 0),
             ("Tenant screening (NY-compliant)", "Credit (650+ typical), employment + income verification (40x rent), 2 prior-landlord refs, ID. Application fee capped at $20 per applicant.", "PT3D", 50),
             ("Apply equally — source-of-income protection", "Section 8, CityFHEPS, SSDI, child support must be considered equally. Refusing voucher tenants is illegal in NY State + NYC.", "ongoing", 0),
@@ -73,7 +73,7 @@ GUIDES = [
             ("How much can I charge for a security deposit in NY?",
              "Capped at 1 month's rent (NY State Tenant Protection Act 2019). Must be returned within 14 days of move-out with itemized written deduction list."),
             ("How long does it take to rent an apartment in NY?",
-             "Well-priced apartments typically lease within 14–21 days. Time to keys-in-hand: 30–45 days from listing through credit check, lease execution, and move-in."),
+             "It depends on the price, the condition of the apartment and how many renters are looking in the area when you list. Time to keys-in-hand runs from listing through credit check, lease execution, and move-in."),
             ("Who pays the broker fee in NYC?",
              "As of 2024 NYC law, the party who hired the broker pays. Landlord-side brokers cannot bill tenants for the rental commission. Tenant-side brokers (renter-hired) can charge tenants."),
         ],
@@ -110,46 +110,60 @@ GUIDES = [
         "h1": "How to Negotiate a NYC Real Estate Deal — 7 Levers",
         "title": "How to Negotiate a NYC Real Estate Deal in 2026 | Nitin Gadura",
         "intent": "Buyers and sellers preparing to negotiate",
-        "intro": "Negotiating NYC real estate is different from most US markets. Multiple-offer dynamics, attorney-managed contracts, NY-specific contingencies, and 60–90 day closing windows give experienced negotiators 7 specific levers. Here's how to use them.",
+        "intro": "Negotiating NYC real estate is different from most US markets. Multiple-offer dynamics, attorney-managed contracts, NY-specific contingencies, and closing dates that change from sale to sale give experienced negotiators 7 specific levers. Here's how to use them.",
+        "meta": "Negotiating NYC real estate is different from most US markets. Here are seven levers, from multiple offers to closing dates, and how to use them.",
         "total_time": "PT4H",
         "tool_needed": "NYS-licensed broker, NY real estate attorney, mortgage pre-approval",
         "steps": [
             ("Lock pre-approval BEFORE making offer", "Strong pre-approval letter (lender + amount + credit-pull date) signals seriousness. Verbal pre-qualifications are worthless in multi-offer.", "PT2D", 0),
             ("Read the listing agent's pricing strategy", "Has it been on market 30+ days? Price reduction yet? Comparable closings? These signal seller flexibility.", "PT1H", 0),
-            ("Use contingencies as negotiation chips", "Mortgage contingency, inspection contingency, attorney-review contingency. Stronger offers waive some — but only when you can afford the risk.", "PT1H", 0),
-            ("Earnest money level", "NY standard: 10% earnest money (much higher than national 1–3%). Higher earnest = stronger offer signal. Held in attorney's escrow.", "PT30M", 0),
-            ("Closing timeline flexibility", "Sellers value certainty. Offering 45-day quick-close (when feasible) often beats higher price with 90-day timeline.", "PT30M", 0),
-            ("Inspection findings — repair credits, not redo demands", "Most NY homes are 50–100+ years old. Asking for cosmetic redos kills deals. Asking for repair credits in cash at closing keeps deals alive.", "PT2H", 0),
+            ("Know what each contingency protects before you give one up", "Giving up a right to cancel can make your offer stronger, but you take on the risk. In Queens and on Long Island you can usually have the home inspected before you sign, so do that first. Have your attorney review the contract before you sign it. Once both sides have signed, it is usually binding.", "PT1H", 0),
+            ("Earnest money level", "The contract sets the deposit, which you pay when you sign it. It is usually held in escrow by the attorney for the seller, and a larger deposit can make an offer stronger.", "PT30M", 0),
+            ("Closing timeline flexibility", "Sellers value certainty. If your attorney and your lender say a faster closing is realistic, offering it can make your offer stronger.", "PT30M", 0),
+            ("Inspection findings — repair credits, not redo demands", "Most NY homes are 50–100+ years old. Asking for cosmetic redos kills deals. Asking for a credit at closing can keep a deal alive. Ask your lender how large a credit it allows.", "PT2H", 0),
             ("Final negotiation: walk-away price set in writing", "Decide your absolute max BEFORE the back-and-forth. Walk away if exceeded. Don't let emotional momentum push you 5–10% over.", "PT30M", 0),
         ],
         "faqs": [
             ("Are real estate commissions negotiable in NY?",
-             "Yes. NY law explicitly states commissions are negotiable (19 NYCRR §175.7). After the 2024 NAR settlement, buyer-broker compensation is negotiated upfront in a written buyer-broker agreement."),
+             "Yes. No law sets them, so the commission is whatever you and the broker agree to in writing. Since the 2024 NAR settlement, buyers also agree on their agent's pay up front, in a written agreement."),
             ("How much earnest money is standard in NYC?",
-             "10% of purchase price is the NYC norm — much higher than the national 1–3% standard. Held in seller-attorney escrow. Demonstrates buyer commitment."),
+             "The contract sets the amount. You pay it when you sign the contract, and the attorney for the seller usually holds it in escrow. Ask your attorney what to offer."),
             ("Can I waive the inspection contingency in NYC?",
-             "Legal but risky on 50+ year old NYC housing stock. Most homes have findings. Waiving contingency = you accept all unknown defects. Inspect anyway, even if not contingent."),
+             "You can, but it is risky, especially with an older home. Have the home inspected before you sign the contract. If you sign without this protection, you usually can't cancel over what an inspection finds."),
             ("What happens if my mortgage falls through after contract?",
-             "If you have a mortgage contingency clause AND meet its conditions (denial letter from lender within timeframe), you get earnest money back. Without contingency: forfeit earnest money."),
+             "It depends on your contract. With a mortgage contingency, you can usually cancel and get your deposit back if you meet its conditions and deadlines. Without one, you can lose your deposit. Ask your attorney before you sign."),
         ],
     },
 ]
 
 
+TIME_UNITS = {"M": "minute", "H": "hour", "D": "day", "W": "week"}
+
+
+def time_line(dur: str, cost: int) -> str:
+    """The line under a step: PT45M becomes "45 minutes". A step with no time, or that takes no time, gets no line."""
+    if not dur:
+        return ""
+    code = re.fullmatch(r"PT?(\d+)([MHDW])", dur)
+    if code and code.group(1) == "0":
+        return ""
+    if code:
+        dur = f"{code.group(1)} {TIME_UNITS[code.group(2)]}{'' if code.group(1) == '1' else 's'}"
+    return f'\n<p class="step-meta">Estimated time: {dur}{f" · ~${cost}" if cost else ""}</p>'
+
+
 def render(g: dict) -> str:
     slug = g["slug"]
     canonical = f"https://nitingadura.com/{slug}.html"
-    meta_desc = g["intro"][:155]
+    meta_desc = g.get("meta") or g["intro"][:155]
 
     steps_html = ""
     for i, (name, text, dur, cost) in enumerate(g["steps"], 1):
-        cost_str = f" · ~${cost}" if cost else ""
         steps_html += f"""<div class="step">
 <div class="step-num">{i}</div>
 <div class="step-body">
 <h3>{name}</h3>
-<p>{text}</p>
-<p class="step-meta">Estimated time: {dur} {cost_str}</p>
+<p>{text}</p>{time_line(dur, cost)}
 </div>
 </div>"""
 
@@ -164,14 +178,14 @@ def render(g: dict) -> str:
             "position": i,
             "name": name,
             "text": text,
-            "totalTime": dur,
+            **({"totalTime": dur} if dur else {}),
         })
     howto_jsonld = json.dumps({
         "@context": "https://schema.org",
         "@type": "HowTo",
         "name": g["h1"],
         "description": g["intro"],
-        "totalTime": g["total_time"],
+        **({"totalTime": g["total_time"]} if g.get("total_time") else {}),
         "tool": [{"@type": "HowToTool", "name": g["tool_needed"]}],
         "step": howto_steps,
         "author": {"@type": "Person", "@id": "https://nitingadura.com/#nitin-gadura",

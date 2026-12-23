@@ -6,7 +6,7 @@
     },
     {
       "q": "How much does it cost to hire a real estate agent in {neighborhood}?",
-      "a": "Real estate commissions in New York are negotiable and not set by law (19 NYCRR §175.7). Gadura Real Estate LLC offers both full-service and flat-fee options for sellers in {neighborhood}. Buyers typically sign a written buyer-broker agreement (required since the 2024 NAR settlement) that sets the buyer-side commission. Call Nitin Gadura at (917) 705-0132 for a transparent quote."
+      "a": "Real estate commissions in New York are negotiable and not set by law. Gadura Real Estate LLC offers competitive, negotiable fees for sellers in {neighborhood}. Buyers typically sign a written buyer-broker agreement (required since the 2024 NAR settlement) that sets the buyer-side commission. Call Nitin Gadura at (917) 705-0132 for a transparent quote."
     },
     {
       "q": "Where is Gadura Real Estate located?",
@@ -30,11 +30,11 @@
   "seller_default": [
     {
       "q": "What should I ask an agent before selling a home in Queens?",
-      "a": "Ask for a written pricing analysis based on recent nearby sales, a marketing plan, the commission and what it covers (commissions in New York are negotiable), and how offers and the contract will be handled with your attorney. You can confirm any New York agent's license on the Department of State lookup at appext20.dos.ny.gov/lcns_public/chk_load. Nitin Gadura is a NYS-licensed real estate salesperson with Gadura Real Estate LLC in Ozone Park; full-service and flat-fee options are available."
+      "a": "Ask for a written pricing analysis based on recent nearby sales, a marketing plan, the commission and what it covers (commissions in New York are negotiable), and how offers and the contract will be handled with your attorney. You can confirm any New York agent's license on the Department of State lookup at appext20.dos.ny.gov/lcns_public/chk_load. Nitin Gadura is a NYS-licensed real estate salesperson with Gadura Real Estate LLC in Ozone Park. Fees are negotiable."
     },
     {
       "q": "What does it cost to sell a house in Queens NY?",
-      "a": "Typical Queens seller costs include real estate commission (negotiable, set by contract, not by law), NYS transfer tax ($4 per $1,000 of sale price), NYC RPTT (1% under $500K, 1.425% above), attorney fees ($1,500–$3,500), and pre-sale prep. Total typically 6–8% of sale price. Get a transparent net-sheet from Nitin Gadura at (917) 705-0132."
+      "a": "The total depends on the location, sale price, property type, title circumstances, financing and the services you agree on. Queens sellers usually pay the broker commission (negotiable, set by contract, not by law), New York State transfer tax (0.4% of the sale price, or 0.65% on a New York City one- to three-family home, condo or co-op of $3 million or more, or on other New York City property, including a four-family house, of $2 million or more), New York City transfer tax (1% at $500,000 or less, or 1.425% above that, for one- to three-family homes, condos and co-ops), an attorney, and any pre-sale prep. Get a transparent net-sheet from Nitin Gadura at (917) 705-0132."
     }
   ],
   "community_default": []

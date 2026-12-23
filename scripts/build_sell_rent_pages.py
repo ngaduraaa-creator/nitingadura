@@ -10,8 +10,9 @@ pages with real medians, sold ratios, days-on-market, and demographic context
 get cited.
 
 Each page is genuinely differentiated:
-- Real median sale price + estimated rent (median × 0.42% / month)
 - Real ZIP codes
+- No prices or rents: the prices in data/nyc-locations.json are rough tiers, not sales data.
+  They only pick which tips a page shows and must never be printed.
 - Different commentary based on price tier (low/mid/high)
 - Different FAQ rotations
 - Hand-tuned answer-first paragraph keyed to neighborhood character
@@ -85,17 +86,6 @@ def load_data() -> dict:
     return flat
 
 
-def fmt_price(n: int) -> str:
-    if n >= 1_000_000:
-        return f"${n/1_000_000:.2f}M"
-    return f"${n//1000}K"
-
-
-def estimate_rent(median_sale_price: int) -> int:
-    """Estimate median rent based on sale price (NY metro: ~0.42%/mo of sale price)."""
-    return int(median_sale_price * 0.0042 / 100) * 100
-
-
 def price_tier(median: int) -> str:
     if median < 600_000:
         return "low"
@@ -108,21 +98,36 @@ def price_tier(median: int) -> str:
 # SELLER PAGE GENERATOR
 # ============================================================================
 
+NYC_TRANSFER_TAX = {
+    False: '<li>New York City transfer tax: 1% of the price at $500,000 or less, or 1.425% above that, for one- to three-family homes, condos and co-ops</li>',
+    True: '<li>New York City transfer tax: none here. The city charges it only on property inside New York City.</li>',
+}
+
+# What sellers pay in taxes, in words, for the question about costs. The key is nb["is_li"].
+STATE_TRANSFER_TAX = {
+    False: "0.4% of the sale price, or 0.65% on a New York City one- to three-family home, condo or co-op of $3 million or more, or on other New York City property, including a four-family house, of $2 million or more",
+    True: "0.4% of the sale price",
+}
+CITY_TAX_IN_WORDS = {
+    False: "New York City transfer tax (1% at $500,000 or less, or 1.425% above that, for one- to three-family homes, condos and co-ops), ",
+    True: "",
+}
+
 SELLER_TIPS = {
     "low": [
-        "First 14 days on market drive 80% of qualified offers — list within 1% of recent sold comps to trigger multiple-offer dynamics.",
-        "FHA-friendly homes sell faster in this price tier — clean inspection findings BEFORE listing to keep deals on the rails.",
-        "Most buyers in this range are first-timers. Disclose every system age (roof, HVAC, hot water) upfront.",
+        "Use professional photos. They are the first thing buyers see.",
+        "A pre-listing inspection can show problems early, while you still have time to fix them or price for them. Ask your attorney first, because you may have to tell the buyer what it finds.",
+        "Most buyers in this range are first-timers. Buyers will ask how old the roof, heating and hot water are. Have the dates ready.",
     ],
     "mid": [
-        "Pre-listing inspection costs $500–$1,000 and saves $5K–$15K in negotiated reductions later.",
-        "Professional photography is non-negotiable. Phone photos cost ~3% of sale price in lost interest.",
-        "List Thursday morning for max weekend showing volume. First open house weekend = 60% of total foot traffic.",
+        "A pre-listing inspection can show problems early, while you still have time to fix them or price for them. Ask your attorney first, because you may have to tell the buyer what it finds.",
+        "Use professional photos. They are the first thing buyers see.",
+        "Listing on a Thursday gives buyers time to plan a weekend visit. Plan your first open house for that weekend.",
     ],
     "high": [
         "$1M+ triggers NY State mansion tax (paid by buyer). Sellers should highlight this is a one-time cost, not a deal-breaker.",
-        "Staging recovers ~$3 per dollar invested in this price tier. Empty homes sit; staged homes move.",
-        "Off-market pre-listing tours to top buyer agents can pre-qualify the deal before MLS exposure.",
+        "Staging can help buyers picture themselves in an empty home. Weigh the cost before you commit.",
+        "Keeping your home off the MLS at first means fewer buyers will see it. Ask what the MLS rules allow before you decide.",
     ],
 }
 
@@ -139,10 +144,9 @@ def seller_html(nb: dict) -> str:
 
     answer_first = (
         f"<strong>How do I sell my {name} home in 2026?</strong> "
-        f"Median sale price in {name} ({borough}) is approximately {fmt_price(median)}, with most well-priced homes "
-        f"going under contract within 30–45 days. Three things drive the final number: pricing within 2% of recent sold comps, "
+        f"Three things drive the final number: pricing within 2% of recent sold comps, "
         f"professional photography, and exposure across MLS + Zillow + Realtor.com + community channels. "
-        f"Nitin Gadura at Gadura Real Estate, LLC offers both full-service and flat-fee listing options for {name} sellers, "
+        f"Nitin Gadura at Gadura Real Estate, LLC offers competitive, negotiable fees for {name} sellers, "
         f"with multilingual representation in English, Hindi, Punjabi, Bengali, and Guyanese Creole. "
         f"Free Comparative Market Analysis on request — call <a href=\"tel:+19177050132\">(917) 705-0132</a>."
     )
@@ -156,37 +160,38 @@ def seller_html(nb: dict) -> str:
     faqs = [
         (
             f"What is the average sale price in {name}?",
-            f"As of 2026, the median sale price in {name} ({borough}) is approximately {fmt_price(median)}. "
-            f"Specific pricing depends on property type (single-family, multi-family, condo, co-op), "
-            f"square footage, lot size, and condition. Request a free Comparative Market Analysis for your specific home."
+            f"Prices in {name} depend on the property type (single-family, multi-family, condo, co-op), "
+            f"square footage, lot size, and condition, so one average can mislead you. Request a free Comparative Market Analysis for your specific home."
         ),
         (
             f"How long does it take to sell a home in {name}?",
-            f"Well-priced {name} homes typically go under contract in 30–45 days from listing date. "
-            f"Total time from listing to closing usually runs 60–90 days due to NY's attorney-driven process and mortgage underwriting timelines."
+            f"It depends on the price, the condition of the home and how many buyers are looking in {name} when you list. "
+            f"Closing timelines vary depending on financing, inspections, title clearance, attorney review and any applicable building approvals. "
+            f"Your attorney and lender can help establish a realistic timeline for your transaction."
         ),
         (
             f"What are typical seller closing costs in {name}?",
-            "NY seller closing costs run 8–10% of sale price including: real estate commission (negotiable), "
-            "NY State transfer tax (0.4%), NYC RPTT if in NYC (1–1.425%), seller attorney ($1,500–$3,500), "
-            "title cure costs, and any co-op flip tax. Use the closing-costs calculator at /calculators/closing-costs.html for an estimate."
+            "The total depends on the location, sale price, property type, title circumstances, financing and the services you agree on. "
+            "Sellers usually pay the broker commission (negotiable, and set by your listing agreement), "
+            f"New York State transfer tax ({STATE_TRANSFER_TAX[nb['is_li']]}), {CITY_TAX_IN_WORDS[nb['is_li']]}an attorney, "
+            "the cost of fixing any title problem, and any co-op flip tax. Use our closing costs calculator to add up your own numbers."
         ),
         (
             f"Can I sell my {name} home without a real estate agent?",
-            f"FSBO is legal in NY but typically nets 12–18% LESS than agent-listed sales after factoring in pricing errors, "
-            f"missing buyer-agent exposure, and weaker negotiation leverage. Flat-fee MLS listings ($500–$3,500 one-time) are a middle option — "
-            f"you get on MLS without full-service representation. We offer flat-fee for {name} sellers who prefer this path."
+            "Yes. Selling on your own is legal in New York. You handle the pricing, marketing, showings and negotiating yourself. "
+            "To put your home on the MLS you need a participating broker, and some brokers offer listing-only service. "
+            "Compare the work, the costs and the help you would get each way before you decide."
         ),
     ]
     faq_html = "\n".join(
         f'<div class="faq-item"><div class="q">{q}</div><p>{a}</p></div>' for q, a in faqs
-    )
+    ).replace("Use our closing costs calculator", 'Use our <a href="/calculators/closing-costs.html">closing costs calculator</a>')
 
     canonical = f"https://nitingadura.com/sell/{slug}.html"
     title = f"Sell Your {name} Home — 2026 Pricing, Timeline, Process | Nitin Gadura"
     meta_desc = (
-        f"Sell your home in {name}, {borough}. Median {fmt_price(median)}. "
-        f"Full-service or flat-fee listing. Multilingual. Call (917) 705-0132."
+        f"Sell your home in {name}, {borough}. "
+        f"Competitive, negotiable fees. Multilingual. Call (917) 705-0132."
     )[:155]
 
     return f"""<!DOCTYPE html>
@@ -289,12 +294,9 @@ def seller_html(nb: dict) -> str:
 <article>
 
 <section>
-  <h2>{name} Market Snapshot</h2>
+  <h2>{name} at a Glance</h2>
   <div class="facts">
-    <div class="fact"><div class="label">Median Sale Price</div><div class="value">{fmt_price(median)}</div></div>
     <div class="fact"><div class="label">Borough / County</div><div class="value">{borough}</div></div>
-    <div class="fact"><div class="label">Typical Days on Market</div><div class="value">30–45</div></div>
-    <div class="fact"><div class="label">Sold-to-List Ratio</div><div class="value">98–102%</div></div>
   </div>
   {zips_block}
   
@@ -302,12 +304,12 @@ def seller_html(nb: dict) -> str:
 
 <section>
   <h2>Pricing Strategy for {name}</h2>
-  <p>The first 14 days on market are when 80%+ of qualified offers come in. Listing within 2% of recent sold comps (not active listings — sold) sets up multiple-offer activity. Overpricing then reducing typically costs 3–5% in final sale value.</p>
-  <p>For homes in the {fmt_price(median)} range, the cleanest pricing strategy is to anchor against the most recent 3 closed sales within 0.25 mi, adjusted for sqft, lot size, and condition. We pull these comps for every {name} CMA we run.</p>
+  <p>Price close to what similar homes nearby sold for recently. Use closed sales, not the asking prices of homes still for sale. A home that is priced too high can sit longer.</p>
+  <p>We review relevant recent comparable sales, considering location, property type, size, condition and other market factors. The selection of comparable properties depends on the available evidence and the property being evaluated.</p>
 </section>
 
 <section>
-  <h2>3 Things That Move Final Sale Price</h2>
+  <h2>3 Things to Know Before You Sell</h2>
   <ul>
 {tips_html}
   </ul>
@@ -315,16 +317,16 @@ def seller_html(nb: dict) -> str:
 
 <section>
   <h2>Seller Closing Costs in {name}</h2>
-  <p>Plan for 8–10% of sale price in seller-side closing costs:</p>
+  <p>The total depends on the location, sale price, property type, title circumstances, financing and the services you agree on. Sellers usually pay:</p>
   <ul>
-    <li>Real estate commission (negotiable; full-service typically 4–6% total)</li>
-    <li>NY State transfer tax: 0.4% of sale price</li>
-    <li>NYC RPTT (if applicable): 1% under $500K / 1.425% above</li>
-    <li>Seller attorney: $1,500–$3,500</li>
-    <li>Title cure costs (varies)</li>
-    <li>Co-op flip tax (if applicable; 1–3% of sale)</li>
+    <li>Broker commission: negotiable, and set by your listing agreement</li>
+    <li>New York State transfer tax: {STATE_TRANSFER_TAX[nb['is_li']]}</li>
+    {NYC_TRANSFER_TAX[nb['is_li']]}
+    <li>Your attorney: ask for the fee in writing before you hire one</li>
+    <li>The cost of fixing any title problem (varies)</li>
+    <li>Co-op flip tax, if the building has one (the building sets it)</li>
   </ul>
-  <p>Use the <a href="/calculators/closing-costs.html">NYC closing costs calculator</a> for a property-specific estimate.</p>
+  <p>Use the <a href="/calculators/closing-costs.html">closing costs calculator</a> to add up your own numbers.</p>
 </section>
 
 <section>
@@ -344,7 +346,7 @@ def seller_html(nb: dict) -> str:
 <footer>
   <div class="container">
     <p><strong>Gadura Real Estate, LLC</strong> · 106-09 101st Ave, Ozone Park, NY 11416 · NYS Real Estate Principal Office #109926909 · © 2026</p>
-    <p>Median price estimates from public sales data. For an authoritative valuation, request a CMA.</p>
+    <p>For a price range based on recent nearby sales, request a free CMA. It isn't an appraisal.</p>
   </div>
 </footer>
 </body>
@@ -364,12 +366,12 @@ RENTAL_TIPS = {
     ],
     "mid": [
         "Mid-tier {name} rentals attract dual-income professional tenants. Standard requirement: 40x rent/year combined income.",
-        "Most listings rent within 21 days at fair market value. Pricing 5–10% above comps adds 30+ days vacancy.",
-        "Photography matters more than for sale listings — renters scan listings 3x faster than buyers and decide on photos.",
+        "If few people call or visit, check the price and the photos first.",
+        "Clear, bright photos help renters decide whether to visit.",
     ],
     "high": [
         "Upper-tier {name} rentals serve high-net-worth tenants. Typical broker fee: 1 month's rent (paid by tenant or split).",
-        "Furnished short-term may net 25–40% more than long-term lease but add management overhead.",
+        "A furnished rental takes more work: you look after the furniture and usually have more move-ins and move-outs.",
         "Background + credit + employment verification is standard. Co-signers required for tenants with insufficient income history.",
     ],
 }
@@ -380,7 +382,7 @@ def rental_html(nb: dict) -> str:
     slug = nb["slug"]
     borough = nb["borough"]
     median = nb.get("median", 720000)
-    rent_est = estimate_rent(median)
+    place = name if name.endswith(f"({borough})") else f"{name} ({borough})"
     zips = nb.get("zips", [])
     tier = price_tier(median)
     tips_template = RENTAL_TIPS[tier]
@@ -389,8 +391,8 @@ def rental_html(nb: dict) -> str:
 
     answer_first = (
         f"<strong>How do I rent out my apartment in {name}?</strong> "
-        f"Median rental price in {name} ({borough}) is approximately ${rent_est:,}/month for a 2-bedroom, "
-        f"with most well-presented units leasing within 14–21 days. The process: pricing against comparable rentals "
+        f"Rents in {place} vary by block, size and condition, so start with recent rentals near your home. "
+        f"The process: pricing against comparable rentals "
         f"in the same ZIP, professional photos, MLS + StreetEasy + Zillow exposure, tenant screening (credit, income, references), "
         f"and lease execution. Nitin Gadura at Gadura Real Estate, LLC handles {name} rentals end-to-end with "
         f"multilingual tenant screening — call <a href=\"tel:+19177050132\">(917) 705-0132</a>."
@@ -405,9 +407,9 @@ def rental_html(nb: dict) -> str:
     faqs = [
         (
             f"What is the average rent in {name}?",
-            f"Median 2-bedroom rent in {name} is approximately ${rent_est:,}/month based on 2026 market data. "
-            f"1-bedrooms typically run 70–80% of that figure; 3-bedrooms run 130–150%. "
-            f"Specific rent depends on building amenities, condition, and floor."
+            f"Rents in {name} vary by block, size, condition and floor, so one average can mislead you. "
+            f"Before you set a price, look at recent rentals of the same size near your home. "
+            f"We can pull them for you."
         ),
         (
             f"What does it cost to list my {name} apartment for rent?",
@@ -417,8 +419,8 @@ def rental_html(nb: dict) -> str:
         ),
         (
             f"How long does it take to find a tenant in {name}?",
-            f"Well-priced {name} apartments typically rent within 14–21 days of listing. "
-            "Time to keys-in-hand: 30–45 days from listing through credit check, lease execution, and move-in."
+            f"It depends on the price, the condition of the apartment and how many renters are looking in {name} when you list. "
+            "Time to keys-in-hand runs from listing through credit check, lease execution, and move-in."
         ),
         (
             f"What tenant screening should I do in {name}?",
@@ -434,7 +436,7 @@ def rental_html(nb: dict) -> str:
     canonical = f"https://nitingadura.com/rent/{slug}.html"
     title = f"Rent Out Your {name} Apartment — 2026 Process, Pricing | Nitin Gadura"
     meta_desc = (
-        f"Rent out your {name}, {borough} apartment. Median ~${rent_est:,}/mo. "
+        f"Rent out your {name}, {borough} apartment. Priced from recent nearby rentals. "
         f"Full-service tenant screening. Multilingual. (917) 705-0132."
     )[:155]
 
@@ -537,20 +539,17 @@ def rental_html(nb: dict) -> str:
 <article>
 
 <section>
-  <h2>{name} Rental Market Snapshot</h2>
+  <h2>{name} at a Glance</h2>
   <div class="facts">
-    <div class="fact"><div class="label">Median 2BR Rent</div><div class="value">${rent_est:,}/mo</div></div>
     <div class="fact"><div class="label">Borough / County</div><div class="value">{borough}</div></div>
-    <div class="fact"><div class="label">Typical Days to Lease</div><div class="value">14–21</div></div>
-    <div class="fact"><div class="label">Median Sale Price</div><div class="value">{fmt_price(median)}</div></div>
   </div>
   {zips_block}
 </section>
 
 <section>
   <h2>{name} Rental Pricing Strategy</h2>
-  <p>The 14-day rule: well-priced rentals get applications within 2 weeks. Listings priced 5–10% above market sit 30+ days, costing the equivalent of 1–2 months of vacancy by the time they finally lease.</p>
-  <p>For a 2-bedroom in {name} at the ${rent_est:,}/mo range, comparable rentals in your specific ZIP and building tier give the cleanest pricing signal. We pull rent comps for every {name} listing engagement.</p>
+  <p>Start close to what similar homes nearby have rented for recently. An overpriced listing can sit empty, and each empty month costs you a month of rent.</p>
+  <p>Comparable rentals in your ZIP code and building type give the clearest pricing signal. We review recent rents for similar homes nearby.</p>
 </section>
 
 <section>
@@ -590,7 +589,7 @@ def rental_html(nb: dict) -> str:
 <footer>
   <div class="container">
     <p><strong>Gadura Real Estate, LLC</strong> · 106-09 101st Ave, Ozone Park, NY 11416 · NYS Real Estate Principal Office #109926909 · © 2026</p>
-    <p>Rent estimates derived from sale-price ratios. For property-specific rent comps, request a free analysis.</p>
+    <p>For recent rentals near your property, request a free analysis.</p>
   </div>
 </footer>
 </body>
